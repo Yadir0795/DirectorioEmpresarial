@@ -18,8 +18,9 @@ public class Empresa {
     private String contraseñaCorreo;
     private String contraseñaGTI;
     private String contraseñaATV;
+    private String contraseñaPlanilla;
 
-    public Empresa(String nombre, String Cedula, String telefono1, String telefono2, String correo, String contraseñaCorreo, String contraseñaGTI, String contraseñaATV) {
+    public Empresa(String nombre, String Cedula, String telefono1, String telefono2, String correo, String contraseñaCorreo, String contraseñaGTI, String contraseñaPlanilla) {
         this.nombre = nombre;
         this.Cedula = Cedula;
         this.telefono1 = telefono1;
@@ -28,6 +29,7 @@ public class Empresa {
         this.contraseñaCorreo = contraseñaCorreo;
         this.contraseñaGTI = contraseñaGTI;
         this.contraseñaATV = contraseñaATV;
+        this.contraseñaPlanilla = contraseñaPlanilla;
     }
 
     public String getNombre() {
@@ -94,6 +96,13 @@ public class Empresa {
         this.contraseñaATV = contraseñaATV;
     }
 
-   
+    public String getContraseñaPlanilla() {
+        return contraseñaPlanilla;
+    }
+
+    public void setContraseñaPlanilla(String contraseñaPlanilla) {
+        this.contraseñaPlanilla = contraseñaPlanilla;
+    }
+
     
 }

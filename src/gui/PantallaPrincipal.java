@@ -140,21 +140,21 @@ public class PantallaPrincipal extends javax.swing.JFrame {
 
         jLabel2.setFont(new java.awt.Font("Roboto Light", 0, 24)); // NOI18N
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/fondoPrincipal.jpeg"))); // NOI18N
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/principalV3.jpeg"))); // NOI18N
         bg.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 0, 330, 720));
 
         panelFuncion.setBackground(new java.awt.Color(255, 255, 255));
         panelFuncion.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        iconLibreta.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/iconoLibreta.jpeg"))); // NOI18N
-        panelFuncion.add(iconLibreta, new org.netbeans.lib.awtextra.AbsoluteConstraints(74, 60, -1, -1));
+        iconLibreta.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/icono v2.jpeg"))); // NOI18N
+        panelFuncion.add(iconLibreta, new org.netbeans.lib.awtextra.AbsoluteConstraints(74, 60, 70, 70));
 
         tituloPrincipal.setFont(new java.awt.Font("Roboto Black", 1, 24)); // NOI18N
         tituloPrincipal.setForeground(new java.awt.Color(0, 0, 0));
         tituloPrincipal.setText("LIBRETA DE CONTACTOS");
         panelFuncion.add(tituloPrincipal, new org.netbeans.lib.awtextra.AbsoluteConstraints(155, 60, 295, 75));
 
-        panelNuevoContacto.setBackground(new java.awt.Color(238, 218, 245));
+        panelNuevoContacto.setBackground(new java.awt.Color(79, 89, 125));
         panelNuevoContacto.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         panelNuevoContacto.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         panelNuevoContacto.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -171,7 +171,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
 
         txtAgregarContacto.setBackground(new java.awt.Color(255, 255, 255));
         txtAgregarContacto.setFont(new java.awt.Font("Roboto Black", 0, 18)); // NOI18N
-        txtAgregarContacto.setForeground(new java.awt.Color(0, 0, 0));
+        txtAgregarContacto.setForeground(new java.awt.Color(255, 255, 255));
         txtAgregarContacto.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtAgregarContacto.setText("Añadir contacto");
 
@@ -194,7 +194,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
 
         panelFuncion.add(panelNuevoContacto, new org.netbeans.lib.awtextra.AbsoluteConstraints(137, 196, -1, -1));
 
-        panelEditarContacto.setBackground(new java.awt.Color(238, 218, 245));
+        panelEditarContacto.setBackground(new java.awt.Color(79, 89, 125));
         panelEditarContacto.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         panelEditarContacto.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         panelEditarContacto.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -211,7 +211,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
 
         txtEditarContacto.setBackground(new java.awt.Color(255, 255, 255));
         txtEditarContacto.setFont(new java.awt.Font("Roboto Black", 0, 18)); // NOI18N
-        txtEditarContacto.setForeground(new java.awt.Color(0, 0, 0));
+        txtEditarContacto.setForeground(new java.awt.Color(255, 255, 255));
         txtEditarContacto.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtEditarContacto.setText("Editar contacto");
 
@@ -234,7 +234,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
 
         panelFuncion.add(panelEditarContacto, new org.netbeans.lib.awtextra.AbsoluteConstraints(137, 315, -1, -1));
 
-        panelVerContacto.setBackground(new java.awt.Color(238, 218, 245));
+        panelVerContacto.setBackground(new java.awt.Color(79, 89, 125));
         panelVerContacto.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         panelVerContacto.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         panelVerContacto.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -251,7 +251,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
 
         txtVerContacto.setBackground(new java.awt.Color(255, 255, 255));
         txtVerContacto.setFont(new java.awt.Font("Roboto Black", 0, 18)); // NOI18N
-        txtVerContacto.setForeground(new java.awt.Color(0, 0, 0));
+        txtVerContacto.setForeground(new java.awt.Color(255, 255, 255));
         txtVerContacto.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         txtVerContacto.setText("Ver contacto");
 
@@ -332,32 +332,32 @@ public class PantallaPrincipal extends javax.swing.JFrame {
 
     private void panelNuevoContactoMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelNuevoContactoMouseEntered
         // TODO add your handling code here:
-        panelNuevoContacto.setBackground(new Color(244, 230, 249));
+        panelNuevoContacto.setBackground(new Color(98, 108, 143));
     }//GEN-LAST:event_panelNuevoContactoMouseEntered
 
     private void panelNuevoContactoMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelNuevoContactoMouseExited
         // TODO add your handling code here:
-        panelNuevoContacto.setBackground(new Color(238, 218, 245));
+        panelNuevoContacto.setBackground(new Color(79, 89, 125));
     }//GEN-LAST:event_panelNuevoContactoMouseExited
 
     private void panelEditarContactoMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelEditarContactoMouseEntered
         // TODO add your handling code here:
-        panelEditarContacto.setBackground(new Color(244, 230, 249));
+        panelEditarContacto.setBackground(new Color(98, 108, 143));
     }//GEN-LAST:event_panelEditarContactoMouseEntered
 
     private void panelEditarContactoMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelEditarContactoMouseExited
         // TODO add your handling code here:
-        panelEditarContacto.setBackground(new Color(238, 218, 245));
+        panelEditarContacto.setBackground(new Color(79, 89, 125));
     }//GEN-LAST:event_panelEditarContactoMouseExited
 
     private void panelVerContactoMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelVerContactoMouseEntered
         // TODO add your handling code here:
-        panelVerContacto.setBackground(new Color(244, 230, 249));
+        panelVerContacto.setBackground(new Color(98, 108, 143));
     }//GEN-LAST:event_panelVerContactoMouseEntered
 
     private void panelVerContactoMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelVerContactoMouseExited
         // TODO add your handling code here:
-        panelVerContacto.setBackground(new Color(238, 218, 245));
+        panelVerContacto.setBackground(new Color(79, 89, 125));
     }//GEN-LAST:event_panelVerContactoMouseExited
 
     private void panelBtnMinMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelBtnMinMouseEntered
