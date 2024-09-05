@@ -1,15 +1,13 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package logica;
 
-/**
- *
- * @author Yadir
- */
-public class Empresa {
+import java.io.Serializable;
+
+public class Empresa implements Serializable {
     
+    // Campo serialVersionUID para controlar la compatibilidad de versiones
+    private static final long serialVersionUID = 1L;
+
     private String nombre;
     private String Cedula;
     private String telefono1;
@@ -20,7 +18,7 @@ public class Empresa {
     private String contraseñaATV;
     private String contraseñaPlanilla;
 
-    public Empresa(String nombre, String Cedula, String telefono1, String telefono2, String correo, String contraseñaCorreo, String contraseñaGTI, String contraseñaPlanilla) {
+    public Empresa(String nombre, String Cedula, String telefono1, String telefono2, String correo, String contraseñaCorreo, String contraseñaGTI, String contraseñaATV, String contraseñaPlanilla) {
         this.nombre = nombre;
         this.Cedula = Cedula;
         this.telefono1 = telefono1;
@@ -32,6 +30,7 @@ public class Empresa {
         this.contraseñaPlanilla = contraseñaPlanilla;
     }
 
+    // Getters y setters...
     public String getNombre() {
         return nombre;
     }
@@ -104,5 +103,12 @@ public class Empresa {
         this.contraseñaPlanilla = contraseñaPlanilla;
     }
 
+    @Override
+    public String toString() {
+        return "Empresa{" + "nombre=" + nombre + ", Cedula=" + Cedula + ", telefono1=" + telefono1 + ", telefono2=" + telefono2 + ", correo=" + correo + ", contrase\u00f1aCorreo=" + contraseñaCorreo + ", contrase\u00f1aGTI=" + contraseñaGTI + ", contrase\u00f1aATV=" + contraseñaATV + ", contrase\u00f1aPlanilla=" + contraseñaPlanilla + '}';
+    }
+    
+    
     
 }
+

@@ -2,7 +2,11 @@ package gui;
 
 import java.awt.Color;
 import java.awt.Point;
+import java.util.List;
+import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
+import logica.Empresa;
+import logica.GestorEmpresas;
 import logica.Util;
 
 /**
@@ -19,6 +23,7 @@ public class PantallaNuevoContacto extends javax.swing.JFrame {
      */
     public PantallaNuevoContacto() {
         initComponents();
+        List<Empresa> listaEmpresa;
         SwingUtilities.invokeLater(() -> this.requestFocusInWindow());
 
     }
@@ -531,6 +536,7 @@ public class PantallaNuevoContacto extends javax.swing.JFrame {
         
         SwingUtilities.invokeLater(() -> this.requestFocusInWindow());
         
+        //variables necesarias pare el objeto Empresa
         String nombre = fieldNombreEmpresa.getText().trim();
         String cedula = fieldCedula.getText().trim();
         String telefono1 = fieldTel1.getText().trim();
@@ -539,34 +545,61 @@ public class PantallaNuevoContacto extends javax.swing.JFrame {
         String contraseñaCorreo = fieldContraseñaCorreo.getText().trim();
         String contraseñaGTI = fieldContraseñaGTI.getText().trim();
         String contraseñaATV = fieldContraseñaATV.getText().trim();
-
-        if (!Util.validarNombre(nombre)) {
+        String contraseñaPlanilla = fieldContraseñaPlanilla.getText().trim();
+        
+        //Placeholder con btn guardar
+        if (!Util.validarNombre(nombre)) { //validacion por ser campo requerido
             fieldNombreEmpresa.setText("Escribe el nombre de la empresa nueva");
-            fieldNombreEmpresa.setForeground(Color.red);
+            fieldNombreEmpresa.setForeground(Color.red); //resaltado de campo requerido
         }
-        if (!Util.validarCedula(cedula)) {
+        if (!Util.validarCedula(cedula)) { //validacion por ser campo requerido
             fieldCedula.setText("Escribe la cedula");
             fieldCedula.setForeground(Color.red);
         }
-        if (!Util.validarTel1(telefono1)) {
-            fieldTel1.setText("Digita el numero");
-            fieldTel1.setForeground(Color.gray);
-        }
-        if (!Util.validarTel2(telefono2)) {
-            fieldTel2.setText("Digita el numero");
-            fieldTel2.setForeground(Color.gray);
-        }
         if (correo.isEmpty() || correo.trim().equalsIgnoreCase("Escribe el correo de la empresa")) {
             fieldCorreo.setText("Escribe el correo de la empresa");
-            fieldCorreo.setForeground(Color.gray);
+            fieldCorreo.setForeground(Color.gray);//no es campo obligatorio
         } else if (!correo.matches("^[\\w.%+-]+@[\\w.-]+\\.[a-zA-Z]{2,}$")) {
             fieldCorreo.setText("Correo inválido. Por favor, ingresa un correo válido.");
-            fieldCorreo.setForeground(Color.red);
+            fieldCorreo.setForeground(Color.red); //Pero si se valida una entrada correcta -> ejemplo@gmail.com
         }
-        if (!Util.validarContraseñaGTI(contraseñaGTI)) {
-            fieldContraseñaGTI.setText("Contraseña GTI");
-            fieldContraseñaGTI.setForeground(Color.gray);
+        Util.establecerPlaceholder(fieldTel1, "Digita el numero");
+        Util.establecerPlaceholder(fieldTel2, "Digita el numero");
+        Util.establecerPlaceholder(fieldCorreo, "Escribe el correo de la empresa");
+        Util.establecerPlaceholder(fieldContraseñaGTI, "Contraseña GTI");
+        Util.establecerPlaceholder(fieldContraseñaATV, "Contraseña ATV");
+        Util.establecerPlaceholder(fieldContraseñaPlanilla, "Contraseña planilla");
+        
+        //Guardar datos
+        if(Util.validarDatos(nombre, cedula)){
+            
+            Empresa datosEmpresa = new Empresa (nombre, cedula, telefono1, telefono2, correo, contraseñaCorreo, contraseñaGTI, contraseñaATV, contraseñaPlanilla);
+            
+            GestorEmpresas.inicializarGestor("datosEmpresas.bin");
+            GestorEmpresas.agregarEmpresa(datosEmpresa);
+            
+            System.out.print(GestorEmpresas.obtenerEmpresas().toString());
+            
+            
+            
+            
+            
+            
+            
+            System.out.print(datosEmpresa.getCedula() + " " +datosEmpresa.getNombre());
+            
+        }else {
+            Point ubicacion = getLocation();
+            JOptionPane.showMessageDialog(panelFuncion, "Datos incorrectos.");    
         }
+        
+        
+        
+        
+        
+        
+        
+        
         
 
     }//GEN-LAST:event_panelBtnGuardarMousePressed

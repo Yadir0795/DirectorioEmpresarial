@@ -1,10 +1,7 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package logica;
 
-import gui.PantallaNuevoContacto;
+
 import java.awt.Color;
 import javax.swing.JTextField;
 
@@ -21,10 +18,9 @@ public class Util {
             
             return true;
         } 
-            
+        
         return false;
     }
-    
     
     //validar la cedula de la empresa
     public static boolean validarCedula (String cedulaEmpresa){
@@ -36,54 +32,20 @@ public class Util {
         return false;
     }
     
-    //validar la Telefono 1
-    public static boolean validarTel1 (String tel1){
-        if (tel1.matches("^[0-9]*$")&& !tel1.isEmpty()&& !tel1.trim().equalsIgnoreCase("Digita el numero" )) {
-           
-            return true;    
+   public static boolean validarDatos (String nombreEmpresa, String cedulaEmpresa){
+       
+        if(!validarNombre(nombreEmpresa)){
+
+            return false;
+        }
+        if(!validarCedula(cedulaEmpresa)){
+
+            return false;
         }
         
-        return false;
-    }
-    
-    //validar la Telefono 2
-    public static boolean validarTel2 (String tel2){
-        if (tel2.matches("^[0-9]*$")&& !tel2.isEmpty()&& !tel2.trim().equalsIgnoreCase("Digita el numero" )) {
-           
-            return true;    
-        }
-        
-        return false;
-    }
-    
-    public static boolean validarCorreo(String correo){
-        if (correo.matches("^[\\w.%+-]+@[\\w.-]+\\.[a-zA-Z]{2,}$")&& !correo.isEmpty()&& !correo.trim().equalsIgnoreCase("Escribe el correo de la empresa")) {
-           
-            return true;    
-        }
-        
-        return false;
-    }
-    
-    public static boolean validarContraseñaCorreo(String contraseñaCorreo){
-        if (!contraseñaCorreo.isEmpty()&& !contraseñaCorreo.trim().equalsIgnoreCase("Contraseña correo")) {
-           
-            return true;    
-        }
-        
-        return false;
-    }
-    
-    public static boolean validarContraseñaGTI(String contraseñaGTI){
-        if (!contraseñaGTI.isEmpty()&& !contraseñaGTI.trim().equalsIgnoreCase("Contraseña GTI")) {
-           
-            return true;    
-        }
-        
-        return false;
-    }
- 
-    
+       return true;  
+   }
+
     // Método para limpiar el placeholder si coincide con el texto predeterminado
     public static void limpiarPlaceholder(JTextField field, String placeholder) {
         if (field.getText().trim().equalsIgnoreCase(placeholder)) {
