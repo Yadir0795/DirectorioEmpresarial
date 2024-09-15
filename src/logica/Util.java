@@ -1,10 +1,7 @@
-
 package logica;
-
 
 import java.awt.Color;
 import javax.swing.JTextField;
-
 
 /**
  *
@@ -12,39 +9,50 @@ import javax.swing.JTextField;
  */
 public class Util {
 
-    //validar el nombre de la empresa 
+    // Validar el nombre de la empresa 
     public static boolean validarNombre(String nombreEmpresa) {
         if (nombreEmpresa.matches("^[a-zA-Z0-9 .]*$") && !nombreEmpresa.isEmpty() && !nombreEmpresa.trim().equalsIgnoreCase("Escribe el nombre de la empresa nueva")) {
-            
             return true;
-        } 
-        
+        }
         return false;
     }
-    
-    //validar la cedula de la empresa
-    public static boolean validarCedula (String cedulaEmpresa){
-        if (cedulaEmpresa.matches("^[0-9]*$")&& !cedulaEmpresa.isEmpty()&& !cedulaEmpresa.trim().equalsIgnoreCase("Escribe la cedula" )) {
-           
-            return true;    
+
+// Validar la cédula de la empresa
+    public static boolean validarCedula(String cedulaEmpresa) {
+        if (cedulaEmpresa.matches("^[0-9]*$") && !cedulaEmpresa.isEmpty() && !cedulaEmpresa.trim().equalsIgnoreCase("Escribe la cedula")) {
+            return true;
         }
-        
         return false;
     }
-    
-   public static boolean validarDatos (String nombreEmpresa, String cedulaEmpresa){
-       
-        if(!validarNombre(nombreEmpresa)){
 
+// Validar el correo de la empresa
+    public static boolean validarCorreo(JTextField fieldCorreo, String correo) {
+        if (correo.isEmpty() || correo.trim().equalsIgnoreCase("Escribe el correo de la empresa")) {
+            //fieldCorreo.setText("Escribe el correo de la empresa");
+            //fieldCorreo.setForeground(Color.gray); // No es campo obligatorio
+            return true;
+            
+        } else if (!correo.matches("^[\\w.%+-]+@[\\w.-]+\\.[a-zA-Z]{2,}$")) {
+            //fieldCorreo.setText("Correo inválido. Por favor, ingresa un correo válido.");
+            //fieldCorreo.setForeground(Color.red); // Correo inválido
             return false;
         }
-        if(!validarCedula(cedulaEmpresa)){
+        return true; // Correo válido
+    }
 
+    // Validar todos los datos 
+    public static boolean validarDatos(String nombreEmpresa, String cedulaEmpresa, JTextField fieldCorreo, String correo) {
+        if (!validarNombre(nombreEmpresa)) {
             return false;
         }
-        
-       return true;  
-   }
+        if (!validarCedula(cedulaEmpresa)) {
+            return false;
+        }
+        if (!validarCorreo(fieldCorreo, correo)) {
+            return false; // Retornar false si el correo es inválido
+        }
+        return true; // Todos los datos son válidos
+    }
 
     // Método para limpiar el placeholder si coincide con el texto predeterminado
     public static void limpiarPlaceholder(JTextField field, String placeholder) {
@@ -61,23 +69,5 @@ public class Util {
             field.setForeground(Color.gray);
         }
     }
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
+
 }

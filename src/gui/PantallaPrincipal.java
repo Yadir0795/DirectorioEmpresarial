@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package gui;
 
 import java.awt.Color;
@@ -12,18 +8,15 @@ import java.awt.Point;
  * @author Yadir
  */
 public class PantallaPrincipal extends javax.swing.JFrame {
-    
+
     int xMause, yMause;
-    
 
     /**
      * Creates new form PantallaPrincipal
      */
     public PantallaPrincipal() {
         initComponents();
-        
-     
-        
+
     }
 
     /**
@@ -39,7 +32,9 @@ public class PantallaPrincipal extends javax.swing.JFrame {
         txtExit = new javax.swing.JLabel();
         panelBtnMin = new javax.swing.JPanel();
         txtMin = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
+        imgFondo = new javax.swing.JLabel();
         panelFuncion = new javax.swing.JPanel();
         iconLibreta = new javax.swing.JLabel();
         tituloPrincipal = new javax.swing.JLabel();
@@ -138,15 +133,28 @@ public class PantallaPrincipal extends javax.swing.JFrame {
 
         bg.add(panelBarra, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1000, 40));
 
-        jLabel2.setFont(new java.awt.Font("Roboto Light", 0, 24)); // NOI18N
-        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/principalV3.jpeg"))); // NOI18N
-        bg.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 0, 330, 720));
+        jLabel1.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel1.setFont(new java.awt.Font("Roboto Light", 1, 12)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel1.setText("yadirgarciacordoba@gmail.com");
+        bg.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 693, 190, 20));
+
+        jLabel2.setBackground(new java.awt.Color(255, 255, 255));
+        jLabel2.setFont(new java.awt.Font("Roboto Light", 1, 12)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel2.setText("Yadir Garcia Cordoba");
+        bg.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(680, 680, 120, -1));
+
+        imgFondo.setFont(new java.awt.Font("Roboto Light", 0, 24)); // NOI18N
+        imgFondo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        imgFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/fondoPrincipal.jpeg"))); // NOI18N
+        bg.add(imgFondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 0, 330, 720));
 
         panelFuncion.setBackground(new java.awt.Color(255, 255, 255));
         panelFuncion.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        iconLibreta.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/icono v2.jpeg"))); // NOI18N
+        iconLibreta.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/IconV5.jpeg"))); // NOI18N
+        iconLibreta.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(150, 62, 62), 1, true));
         panelFuncion.add(iconLibreta, new org.netbeans.lib.awtextra.AbsoluteConstraints(74, 60, 70, 70));
 
         tituloPrincipal.setFont(new java.awt.Font("Roboto Black", 1, 24)); // NOI18N
@@ -291,113 +299,106 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void panelBarraMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelBarraMousePressed
-        // TODO add your handling code here:
-        
-        xMause = evt.getX();
+
+        xMause = evt.getX(); //pocisiones del mause
         yMause = evt.getY();
-        
-        
-        
-        
     }//GEN-LAST:event_panelBarraMousePressed
 
     private void panelBarraMouseDragged(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelBarraMouseDragged
-        // TODO add your handling code here:
-        int x = evt.getXOnScreen();
+
+        int x = evt.getXOnScreen();//picisiones de la pantalla
         int y = evt.getYOnScreen();
-        
-        this.setLocation(x-xMause, y-yMause);
-        
-        
-        
+        this.setLocation(x - xMause, y - yMause);
     }//GEN-LAST:event_panelBarraMouseDragged
 
     private void panelBtnCerrarMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelBtnCerrarMouseEntered
-        // TODO add your handling code here:
+
         panelBtnCerrar.setBackground(Color.red);
         txtExit.setForeground(Color.white);
-        
     }//GEN-LAST:event_panelBtnCerrarMouseEntered
 
     private void panelBtnCerrarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelBtnCerrarMouseClicked
-        // TODO add your handling code here:
+
         System.exit(0);
     }//GEN-LAST:event_panelBtnCerrarMouseClicked
 
     private void panelBtnCerrarMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelBtnCerrarMouseExited
-        // TODO add your handling code here:
+
         panelBtnCerrar.setBackground(Color.white);
         txtExit.setForeground(Color.black);
     }//GEN-LAST:event_panelBtnCerrarMouseExited
 
     private void panelNuevoContactoMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelNuevoContactoMouseEntered
-        // TODO add your handling code here:
+        
         panelNuevoContacto.setBackground(new Color(98, 108, 143));
     }//GEN-LAST:event_panelNuevoContactoMouseEntered
 
     private void panelNuevoContactoMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelNuevoContactoMouseExited
-        // TODO add your handling code here:
+        
         panelNuevoContacto.setBackground(new Color(79, 89, 125));
     }//GEN-LAST:event_panelNuevoContactoMouseExited
 
     private void panelEditarContactoMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelEditarContactoMouseEntered
-        // TODO add your handling code here:
+        
         panelEditarContacto.setBackground(new Color(98, 108, 143));
     }//GEN-LAST:event_panelEditarContactoMouseEntered
 
     private void panelEditarContactoMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelEditarContactoMouseExited
-        // TODO add your handling code here:
+        
         panelEditarContacto.setBackground(new Color(79, 89, 125));
     }//GEN-LAST:event_panelEditarContactoMouseExited
 
     private void panelVerContactoMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelVerContactoMouseEntered
-        // TODO add your handling code here:
+        
         panelVerContacto.setBackground(new Color(98, 108, 143));
     }//GEN-LAST:event_panelVerContactoMouseEntered
 
     private void panelVerContactoMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelVerContactoMouseExited
-        // TODO add your handling code here:
+        
         panelVerContacto.setBackground(new Color(79, 89, 125));
     }//GEN-LAST:event_panelVerContactoMouseExited
 
     private void panelBtnMinMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelBtnMinMouseEntered
-        // TODO add your handling code here:
+        
         panelBtnMin.setBackground(Color.blue);
         txtMin.setForeground(Color.white);
     }//GEN-LAST:event_panelBtnMinMouseEntered
 
     private void panelBtnMinMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelBtnMinMouseExited
-        // TODO add your handling code here:
+        
         panelBtnMin.setBackground(Color.white);
         txtMin.setForeground(Color.black);
     }//GEN-LAST:event_panelBtnMinMouseExited
 
     private void panelBtnMinMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelBtnMinMouseClicked
-        // TODO add your handling code here:
-        setState(PantallaPrincipal.ICONIFIED);
+        
+        setState(PantallaPrincipal.ICONIFIED); //minimizar pantalla
     }//GEN-LAST:event_panelBtnMinMouseClicked
 
     private void panelNuevoContactoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelNuevoContactoMouseClicked
-        // TODO add your handling code here:
-        Point ubicacion = getLocation();
         
-        PantallaNuevoContacto pantaPersonales = new PantallaNuevoContacto ();
+        Point ubicacion = getLocation(); //ubicacion de pantalla actual
+        PantallaNuevoContacto pantaPersonales = new PantallaNuevoContacto();
         pantaPersonales.setVisible(true);
         pantaPersonales.setLocation(ubicacion);
-        this.dispose(); 
+        this.dispose();
     }//GEN-LAST:event_panelNuevoContactoMouseClicked
 
     private void panelEditarContactoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelEditarContactoMouseClicked
-        // TODO add your handling code here:
-         
         
+        Point ubicacion = getLocation();
+        PantallaEditarContacto pantaEditar = new PantallaEditarContacto();
+        pantaEditar.setVisible(true);
+        pantaEditar.setLocation(ubicacion);
+        this.dispose();
+
+
     }//GEN-LAST:event_panelEditarContactoMouseClicked
 
     private void panelVerContactoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelVerContactoMouseClicked
-        // TODO add your handling code here:
-        Point ubicacion = getLocation();
         
-        PantallaVerContacto pantaPersonales = new PantallaVerContacto ();
+        Point ubicacion = getLocation();
+        PantallaVerContacto pantaPersonales = new PantallaVerContacto();
         pantaPersonales.setVisible(true);
         pantaPersonales.setLocation(ubicacion);
         this.dispose();
@@ -406,11 +407,12 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
-   
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel bg;
     private javax.swing.JLabel iconLibreta;
+    private javax.swing.JLabel imgFondo;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel panelBarra;
     private javax.swing.JPanel panelBtnCerrar;

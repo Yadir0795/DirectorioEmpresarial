@@ -40,7 +40,7 @@ public class PantallaNuevoContacto extends javax.swing.JFrame {
         txtExit = new javax.swing.JLabel();
         panelBtnMin = new javax.swing.JPanel();
         txtMin = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
+        imgFondo = new javax.swing.JLabel();
         panelFuncion = new javax.swing.JPanel();
         txtTituloPrincipal = new javax.swing.JLabel();
         txtNombreEmpresa = new javax.swing.JLabel();
@@ -163,10 +163,10 @@ public class PantallaNuevoContacto extends javax.swing.JFrame {
 
         bg.add(panelBarra, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1000, 40));
 
-        jLabel2.setFont(new java.awt.Font("Roboto Light", 0, 24)); // NOI18N
-        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/fondoNuevoContacto.jpeg"))); // NOI18N
-        bg.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 0, 330, 720));
+        imgFondo.setFont(new java.awt.Font("Roboto Light", 0, 24)); // NOI18N
+        imgFondo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        imgFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/fondoNuevoContacto.jpeg"))); // NOI18N
+        bg.add(imgFondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 0, 330, 720));
 
         panelFuncion.setBackground(new java.awt.Color(255, 255, 255));
         panelFuncion.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -458,7 +458,7 @@ public class PantallaNuevoContacto extends javax.swing.JFrame {
 
     private void panelBarraMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelBarraMousePressed
 
-        xMause = evt.getX(); // obtener la posicion del mause con respecto a la ventana
+        xMause = evt.getX(); // obtener la posicion del mause 
         yMause = evt.getY();
     }//GEN-LAST:event_panelBarraMousePressed
 
@@ -536,7 +536,7 @@ public class PantallaNuevoContacto extends javax.swing.JFrame {
         
         SwingUtilities.invokeLater(() -> this.requestFocusInWindow());
         
-        //variables necesarias pare el objeto Empresa
+        //variables necesarias para el objeto Empresa
         String nombre = fieldNombreEmpresa.getText().trim();
         String cedula = fieldCedula.getText().trim();
         String telefono1 = fieldTel1.getText().trim();
@@ -547,7 +547,7 @@ public class PantallaNuevoContacto extends javax.swing.JFrame {
         String contraseñaATV = fieldContraseñaATV.getText().trim();
         String contraseñaPlanilla = fieldContraseñaPlanilla.getText().trim();
         
-        //Placeholder con btn guardar
+        //manejo de placeholder con btn guardar
         if (!Util.validarNombre(nombre)) { //validacion por ser campo requerido
             fieldNombreEmpresa.setText("Escribe el nombre de la empresa nueva");
             fieldNombreEmpresa.setForeground(Color.red); //resaltado de campo requerido
@@ -556,7 +556,8 @@ public class PantallaNuevoContacto extends javax.swing.JFrame {
             fieldCedula.setText("Escribe la cedula");
             fieldCedula.setForeground(Color.red);
         }
-        if (correo.isEmpty() || correo.trim().equalsIgnoreCase("Escribe el correo de la empresa")) {
+        
+        if (correo.isEmpty() || correo.trim().equalsIgnoreCase("Escribe el correo de la empresa")) { //revisar en proxima version para sustituir por metodo ValidarCorreo de Util
             fieldCorreo.setText("Escribe el correo de la empresa");
             fieldCorreo.setForeground(Color.gray);//no es campo obligatorio
         } else if (!correo.matches("^[\\w.%+-]+@[\\w.-]+\\.[a-zA-Z]{2,}$")) {
@@ -570,38 +571,42 @@ public class PantallaNuevoContacto extends javax.swing.JFrame {
         Util.establecerPlaceholder(fieldContraseñaATV, "Contraseña ATV");
         Util.establecerPlaceholder(fieldContraseñaPlanilla, "Contraseña planilla");
         
+        SwingUtilities.invokeLater(() -> this.requestFocusInWindow()); //Este Bloque corrrige error de foco cuando aparece un Cbox
+        nombre = fieldNombreEmpresa.getText().trim();
+        cedula = fieldCedula.getText().trim();
+        telefono1 = fieldTel1.getText().trim();
+        telefono2 = fieldTel2.getText().trim();
+        correo = fieldCorreo.getText().trim();
+        contraseñaCorreo = fieldContraseñaCorreo.getText().trim();
+        contraseñaGTI = fieldContraseñaGTI.getText().trim();
+        contraseñaATV = fieldContraseñaATV.getText().trim();
+        contraseñaPlanilla = fieldContraseñaPlanilla.getText().trim(); //Corrrige error de foco cuando aparece un Cbox
+        
         //Guardar datos
-        if(Util.validarDatos(nombre, cedula)){
+        if(Util.validarDatos(nombre, cedula, fieldCorreo, correo)){
             
             Empresa datosEmpresa = new Empresa (nombre, cedula, telefono1, telefono2, correo, contraseñaCorreo, contraseñaGTI, contraseñaATV, contraseñaPlanilla);
             
             GestorEmpresas.inicializarGestor("datosEmpresas.bin");
-            GestorEmpresas.agregarEmpresa(datosEmpresa);
             
-            System.out.print(GestorEmpresas.obtenerEmpresas().toString());
+            if(!GestorEmpresas.verificarEmpresaPorCedula(cedula)){
+                
+                GestorEmpresas.agregarEmpresa(datosEmpresa);
+                JOptionPane.showMessageDialog(panelFuncion, "Datos guardados correctamente");
+
+            }else {
+                
+                JOptionPane.showMessageDialog(panelFuncion, "La cedula digitada ya existe.");
+            }
             
-            
-            
-            
-            
-            
-            
-            System.out.print(datosEmpresa.getCedula() + " " +datosEmpresa.getNombre());
+            //System.out.print(GestorEmpresas.obtenerEmpresas().toString());    //depuracion  
+            //System.out.print(datosEmpresa.getCedula() + " " +datosEmpresa.getNombre());
             
         }else {
-            Point ubicacion = getLocation();
-            JOptionPane.showMessageDialog(panelFuncion, "Datos incorrectos.");    
+           
+           //JOptionPane.showMessageDialog(panelFuncion, "Datos incorrectos."); // JO borra el placeholder del ultimo foco, hay qu buscar solucion
+           //SwingUtilities.invokeLater(() -> this.requestFocusInWindow());     
         }
-        
-        
-        
-        
-        
-        
-        
-        
-        
-
     }//GEN-LAST:event_panelBtnGuardarMousePressed
 
     private void fieldCedulaKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_fieldCedulaKeyTyped
@@ -614,8 +619,8 @@ public class PantallaNuevoContacto extends javax.swing.JFrame {
     }//GEN-LAST:event_fieldCedulaKeyTyped
 
     private void fieldTel1KeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_fieldTel1KeyTyped
-        // TODO add your handling code here:
-        int key = evt.getKeyChar();
+        
+        int key = evt.getKeyChar(); // aqui se deberia actualizar para manejar numeros extrajeros (para el usuario actual no es necesario)
         boolean numeros = key >= 48 && key <= 57;
         if (!numeros) {
             evt.consume();
@@ -623,7 +628,7 @@ public class PantallaNuevoContacto extends javax.swing.JFrame {
     }//GEN-LAST:event_fieldTel1KeyTyped
 
     private void fieldTel2KeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_fieldTel2KeyTyped
-        // TODO add your handling code here:
+        
         int key = evt.getKeyChar();
         boolean numeros = key >= 48 && key <= 57;
         if (!numeros) {
@@ -782,7 +787,7 @@ public class PantallaNuevoContacto extends javax.swing.JFrame {
     private javax.swing.JTextField fieldNombreEmpresa;
     private javax.swing.JTextField fieldTel1;
     private javax.swing.JTextField fieldTel2;
-    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel imgFondo;
     private javax.swing.JSeparator jSeparator1;
     private javax.swing.JSeparator jSeparatorCedula;
     private javax.swing.JSeparator jSeparatorContraseñaATV;

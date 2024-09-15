@@ -1,29 +1,42 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
- */
 package gui;
 
 import java.awt.Color;
 import java.awt.Point;
+import java.util.List;
+import javax.swing.SwingUtilities;
+import logica.Empresa;
+import logica.GestorEmpresas;
 
 /**
  *
- * @author Yadir
+ * @author Yadir Garcia Cordoba
  */
 public class PantallaVerContacto extends javax.swing.JFrame {
-    
+
     int xMause, yMause;
-    
 
     /**
      * Creates new form PantallaPrincipal
      */
     public PantallaVerContacto() {
         initComponents();
-        
-     
-        
+
+        List<Empresa> listaEmpresa;
+        String nombre;
+        SwingUtilities.invokeLater(() -> this.requestFocusInWindow()); //Eliminar foco a los field al abrir esta pantalla
+
+        //funcion para rellenar comboBox
+        GestorEmpresas.inicializarGestor("datosEmpresas.bin");
+
+        listaEmpresa = GestorEmpresas.obtenerEmpresas();
+
+        for (Empresa empresa : listaEmpresa) {
+
+            nombre = empresa.getNombre();
+            boxEmpresa.addItem(nombre);
+        }
+
+        //boxEmpresa.setSelectedIndex(-1); 
     }
 
     /**
@@ -42,7 +55,7 @@ public class PantallaVerContacto extends javax.swing.JFrame {
         imgFondo = new javax.swing.JLabel();
         panelFuncion = new javax.swing.JPanel();
         txtTituloPrincipal = new javax.swing.JLabel();
-        boxCedulaEmpresa = new javax.swing.JComboBox<>();
+        boxEmpresa = new javax.swing.JComboBox<>();
         txtNombreEmpresa = new javax.swing.JLabel();
         jSeparator1 = new javax.swing.JSeparator();
         txtCedula = new javax.swing.JLabel();
@@ -56,18 +69,21 @@ public class PantallaVerContacto extends javax.swing.JFrame {
         txtCorreo = new javax.swing.JLabel();
         fieldCorreo = new javax.swing.JTextField();
         jSeparatorCorreo = new javax.swing.JSeparator();
+        panelBtnRegresar = new javax.swing.JPanel();
+        txtRegresar = new javax.swing.JLabel();
         txtContraseñas = new javax.swing.JLabel();
-        txtContraseñaCorreo = new javax.swing.JLabel();
         fieldContraseñaCorreo = new javax.swing.JTextField();
+        txtContraseñaCorreo = new javax.swing.JLabel();
         jSeparatorContraseñaCorreo = new javax.swing.JSeparator();
         txtContraseñaGTI = new javax.swing.JLabel();
         fieldContraseñaGTI = new javax.swing.JTextField();
         jSeparatorContraseñaGTI = new javax.swing.JSeparator();
         txtContraseñaATV = new javax.swing.JLabel();
-        jSeparatorContraseñaATV = new javax.swing.JSeparator();
-        panelBtnRegresar = new javax.swing.JPanel();
-        txtRegresar = new javax.swing.JLabel();
         fieldContraseñaATV = new javax.swing.JTextField();
+        jSeparatorContraseñaATV = new javax.swing.JSeparator();
+        txtContraseñaPlanilla = new javax.swing.JLabel();
+        fieldContraseñaPlanilla = new javax.swing.JTextField();
+        jSeparatorContraseñaPlanilla = new javax.swing.JSeparator();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setUndecorated(true);
@@ -159,7 +175,7 @@ public class PantallaVerContacto extends javax.swing.JFrame {
 
         imgFondo.setFont(new java.awt.Font("Roboto Light", 0, 24)); // NOI18N
         imgFondo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        imgFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/fondoVerEmpresa.jpeg"))); // NOI18N
+        imgFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/fondoVerContacto.jpeg"))); // NOI18N
         bg.add(imgFondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 0, 330, 720));
 
         panelFuncion.setBackground(new java.awt.Color(255, 255, 255));
@@ -170,19 +186,17 @@ public class PantallaVerContacto extends javax.swing.JFrame {
         txtTituloPrincipal.setText("Datos del contacto");
         panelFuncion.add(txtTituloPrincipal, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 70, 410, 30));
 
-        boxCedulaEmpresa.setBackground(new java.awt.Color(0, 153, 211));
-        boxCedulaEmpresa.setFont(new java.awt.Font("Roboto Black", 0, 14)); // NOI18N
-        boxCedulaEmpresa.setForeground(new java.awt.Color(255, 255, 255));
-        boxCedulaEmpresa.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Super Montezuma SA", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", " " }));
-        boxCedulaEmpresa.setSelectedIndex(-1);
-        boxCedulaEmpresa.setBorder(null);
-        boxCedulaEmpresa.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-        boxCedulaEmpresa.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                boxCedulaEmpresaActionPerformed(evt);
+        boxEmpresa.setBackground(new java.awt.Color(115, 144, 162));
+        boxEmpresa.setFont(new java.awt.Font("Roboto Medium", 0, 14)); // NOI18N
+        boxEmpresa.setForeground(new java.awt.Color(255, 255, 255));
+        boxEmpresa.setBorder(null);
+        boxEmpresa.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        boxEmpresa.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                boxEmpresaItemStateChanged(evt);
             }
         });
-        panelFuncion.add(boxCedulaEmpresa, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 140, 280, 20));
+        panelFuncion.add(boxEmpresa, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 136, 280, 20));
 
         txtNombreEmpresa.setFont(new java.awt.Font("Roboto Black", 0, 14)); // NOI18N
         txtNombreEmpresa.setForeground(new java.awt.Color(0, 0, 0));
@@ -199,14 +213,9 @@ public class PantallaVerContacto extends javax.swing.JFrame {
 
         fieldCedula.setEditable(false);
         fieldCedula.setBackground(new java.awt.Color(255, 255, 255));
-        fieldCedula.setFont(new java.awt.Font("Roboto Light", 0, 12)); // NOI18N
+        fieldCedula.setFont(new java.awt.Font("Roboto Light", 1, 12)); // NOI18N
         fieldCedula.setForeground(new java.awt.Color(0, 0, 0));
         fieldCedula.setBorder(null);
-        fieldCedula.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                fieldCedulaActionPerformed(evt);
-            }
-        });
         panelFuncion.add(fieldCedula, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 240, 190, 30));
 
         jSeparatorCedula.setBackground(new java.awt.Color(0, 0, 0));
@@ -219,14 +228,9 @@ public class PantallaVerContacto extends javax.swing.JFrame {
 
         fieldTel1.setEditable(false);
         fieldTel1.setBackground(new java.awt.Color(255, 255, 255));
-        fieldTel1.setFont(new java.awt.Font("Roboto Light", 0, 12)); // NOI18N
+        fieldTel1.setFont(new java.awt.Font("Roboto Light", 1, 12)); // NOI18N
         fieldTel1.setForeground(new java.awt.Color(0, 0, 0));
         fieldTel1.setBorder(null);
-        fieldTel1.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                fieldTel1ActionPerformed(evt);
-            }
-        });
         panelFuncion.add(fieldTel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 310, 150, 30));
 
         jSeparatorTel1.setBackground(new java.awt.Color(0, 0, 0));
@@ -234,14 +238,9 @@ public class PantallaVerContacto extends javax.swing.JFrame {
 
         fieldTel2.setEditable(false);
         fieldTel2.setBackground(new java.awt.Color(255, 255, 255));
-        fieldTel2.setFont(new java.awt.Font("Roboto Light", 0, 12)); // NOI18N
+        fieldTel2.setFont(new java.awt.Font("Roboto Light", 1, 12)); // NOI18N
         fieldTel2.setForeground(new java.awt.Color(0, 0, 0));
         fieldTel2.setBorder(null);
-        fieldTel2.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                fieldTel2ActionPerformed(evt);
-            }
-        });
         panelFuncion.add(fieldTel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 310, 150, 30));
 
         jSeparatorTel2.setBackground(new java.awt.Color(0, 0, 0));
@@ -254,76 +253,15 @@ public class PantallaVerContacto extends javax.swing.JFrame {
 
         fieldCorreo.setEditable(false);
         fieldCorreo.setBackground(new java.awt.Color(255, 255, 255));
-        fieldCorreo.setFont(new java.awt.Font("Roboto Light", 0, 12)); // NOI18N
+        fieldCorreo.setFont(new java.awt.Font("Roboto Light", 1, 12)); // NOI18N
         fieldCorreo.setForeground(new java.awt.Color(0, 0, 0));
         fieldCorreo.setBorder(null);
-        fieldCorreo.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                fieldCorreoActionPerformed(evt);
-            }
-        });
         panelFuncion.add(fieldCorreo, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 390, 380, 30));
 
         jSeparatorCorreo.setBackground(new java.awt.Color(0, 0, 0));
         panelFuncion.add(jSeparatorCorreo, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 420, 380, -1));
 
-        txtContraseñas.setFont(new java.awt.Font("Roboto Light", 1, 14)); // NOI18N
-        txtContraseñas.setForeground(new java.awt.Color(0, 0, 0));
-        txtContraseñas.setText("Contraseñas");
-        panelFuncion.add(txtContraseñas, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 450, 170, -1));
-
-        txtContraseñaCorreo.setFont(new java.awt.Font("Roboto", 0, 14)); // NOI18N
-        txtContraseñaCorreo.setForeground(new java.awt.Color(0, 0, 0));
-        txtContraseñaCorreo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        txtContraseñaCorreo.setText("Correo");
-        panelFuncion.add(txtContraseñaCorreo, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 480, 70, -1));
-
-        fieldContraseñaCorreo.setEditable(false);
-        fieldContraseñaCorreo.setBackground(new java.awt.Color(255, 255, 255));
-        fieldContraseñaCorreo.setFont(new java.awt.Font("Roboto Light", 0, 12)); // NOI18N
-        fieldContraseñaCorreo.setForeground(new java.awt.Color(0, 0, 0));
-        fieldContraseñaCorreo.setBorder(null);
-        fieldContraseñaCorreo.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                fieldContraseñaCorreoActionPerformed(evt);
-            }
-        });
-        panelFuncion.add(fieldContraseñaCorreo, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 500, 150, 30));
-
-        jSeparatorContraseñaCorreo.setBackground(new java.awt.Color(0, 0, 0));
-        panelFuncion.add(jSeparatorContraseñaCorreo, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 530, 150, -1));
-
-        txtContraseñaGTI.setFont(new java.awt.Font("Roboto", 0, 14)); // NOI18N
-        txtContraseñaGTI.setForeground(new java.awt.Color(0, 0, 0));
-        txtContraseñaGTI.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        txtContraseñaGTI.setText("GTI");
-        panelFuncion.add(txtContraseñaGTI, new org.netbeans.lib.awtextra.AbsoluteConstraints(270, 480, 70, -1));
-
-        fieldContraseñaGTI.setEditable(false);
-        fieldContraseñaGTI.setBackground(new java.awt.Color(255, 255, 255));
-        fieldContraseñaGTI.setFont(new java.awt.Font("Roboto Light", 0, 12)); // NOI18N
-        fieldContraseñaGTI.setForeground(new java.awt.Color(0, 0, 0));
-        fieldContraseñaGTI.setBorder(null);
-        fieldContraseñaGTI.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                fieldContraseñaGTIActionPerformed(evt);
-            }
-        });
-        panelFuncion.add(fieldContraseñaGTI, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 500, 150, 30));
-
-        jSeparatorContraseñaGTI.setBackground(new java.awt.Color(0, 0, 0));
-        panelFuncion.add(jSeparatorContraseñaGTI, new org.netbeans.lib.awtextra.AbsoluteConstraints(240, 530, 150, -1));
-
-        txtContraseñaATV.setFont(new java.awt.Font("Roboto", 0, 14)); // NOI18N
-        txtContraseñaATV.setForeground(new java.awt.Color(0, 0, 0));
-        txtContraseñaATV.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        txtContraseñaATV.setText("ATV");
-        panelFuncion.add(txtContraseñaATV, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 480, 70, -1));
-
-        jSeparatorContraseñaATV.setBackground(new java.awt.Color(0, 0, 0));
-        panelFuncion.add(jSeparatorContraseñaATV, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 530, 150, -1));
-
-        panelBtnRegresar.setBackground(new java.awt.Color(0, 153, 211));
+        panelBtnRegresar.setBackground(new java.awt.Color(115, 144, 162));
         panelBtnRegresar.setForeground(new java.awt.Color(255, 255, 255));
         panelBtnRegresar.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         panelBtnRegresar.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -363,17 +301,74 @@ public class PantallaVerContacto extends javax.swing.JFrame {
 
         panelFuncion.add(panelBtnRegresar, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 620, 120, 50));
 
+        txtContraseñas.setFont(new java.awt.Font("Roboto Light", 1, 14)); // NOI18N
+        txtContraseñas.setForeground(new java.awt.Color(0, 0, 0));
+        txtContraseñas.setText("Contraseñas");
+        panelFuncion.add(txtContraseñas, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 450, 170, -1));
+
+        fieldContraseñaCorreo.setEditable(false);
+        fieldContraseñaCorreo.setBackground(new java.awt.Color(255, 255, 255));
+        fieldContraseñaCorreo.setFont(new java.awt.Font("Roboto Light", 1, 12)); // NOI18N
+        fieldContraseñaCorreo.setForeground(new java.awt.Color(0, 0, 0));
+        fieldContraseñaCorreo.setBorder(null);
+        panelFuncion.add(fieldContraseñaCorreo, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 510, 140, 30));
+
+        txtContraseñaCorreo.setFont(new java.awt.Font("Roboto", 0, 14)); // NOI18N
+        txtContraseñaCorreo.setForeground(new java.awt.Color(0, 0, 0));
+        txtContraseñaCorreo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        txtContraseñaCorreo.setText("Correo");
+        panelFuncion.add(txtContraseñaCorreo, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 490, 70, -1));
+
+        jSeparatorContraseñaCorreo.setBackground(new java.awt.Color(0, 0, 0));
+        panelFuncion.add(jSeparatorContraseñaCorreo, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 540, 140, 10));
+
+        txtContraseñaGTI.setFont(new java.awt.Font("Roboto", 0, 14)); // NOI18N
+        txtContraseñaGTI.setForeground(new java.awt.Color(0, 0, 0));
+        txtContraseñaGTI.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        txtContraseñaGTI.setText("GTI");
+        panelFuncion.add(txtContraseñaGTI, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 490, 70, -1));
+
+        fieldContraseñaGTI.setEditable(false);
+        fieldContraseñaGTI.setBackground(new java.awt.Color(255, 255, 255));
+        fieldContraseñaGTI.setFont(new java.awt.Font("Roboto Light", 1, 12)); // NOI18N
+        fieldContraseñaGTI.setForeground(new java.awt.Color(0, 0, 0));
+        fieldContraseñaGTI.setBorder(null);
+        panelFuncion.add(fieldContraseñaGTI, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 510, 140, 30));
+
+        jSeparatorContraseñaGTI.setBackground(new java.awt.Color(0, 0, 0));
+        panelFuncion.add(jSeparatorContraseñaGTI, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 540, 140, -1));
+
+        txtContraseñaATV.setFont(new java.awt.Font("Roboto", 0, 14)); // NOI18N
+        txtContraseñaATV.setForeground(new java.awt.Color(0, 0, 0));
+        txtContraseñaATV.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        txtContraseñaATV.setText("ATV");
+        panelFuncion.add(txtContraseñaATV, new org.netbeans.lib.awtextra.AbsoluteConstraints(380, 490, 70, -1));
+
         fieldContraseñaATV.setEditable(false);
         fieldContraseñaATV.setBackground(new java.awt.Color(255, 255, 255));
-        fieldContraseñaATV.setFont(new java.awt.Font("Roboto Light", 0, 12)); // NOI18N
+        fieldContraseñaATV.setFont(new java.awt.Font("Roboto Light", 1, 12)); // NOI18N
         fieldContraseñaATV.setForeground(new java.awt.Color(0, 0, 0));
         fieldContraseñaATV.setBorder(null);
-        fieldContraseñaATV.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                fieldContraseñaATVActionPerformed(evt);
-            }
-        });
-        panelFuncion.add(fieldContraseñaATV, new org.netbeans.lib.awtextra.AbsoluteConstraints(430, 500, 150, 30));
+        panelFuncion.add(fieldContraseñaATV, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 510, 140, 30));
+
+        jSeparatorContraseñaATV.setBackground(new java.awt.Color(0, 0, 0));
+        panelFuncion.add(jSeparatorContraseñaATV, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 540, 140, -1));
+
+        txtContraseñaPlanilla.setFont(new java.awt.Font("Roboto", 0, 14)); // NOI18N
+        txtContraseñaPlanilla.setForeground(new java.awt.Color(0, 0, 0));
+        txtContraseñaPlanilla.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        txtContraseñaPlanilla.setText("Planilla");
+        panelFuncion.add(txtContraseñaPlanilla, new org.netbeans.lib.awtextra.AbsoluteConstraints(530, 490, 70, -1));
+
+        fieldContraseñaPlanilla.setEditable(false);
+        fieldContraseñaPlanilla.setBackground(new java.awt.Color(255, 255, 255));
+        fieldContraseñaPlanilla.setFont(new java.awt.Font("Roboto Light", 1, 12)); // NOI18N
+        fieldContraseñaPlanilla.setForeground(new java.awt.Color(0, 0, 0));
+        fieldContraseñaPlanilla.setBorder(null);
+        panelFuncion.add(fieldContraseñaPlanilla, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 510, 140, 30));
+
+        jSeparatorContraseñaPlanilla.setBackground(new java.awt.Color(0, 0, 0));
+        panelFuncion.add(jSeparatorContraseñaPlanilla, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 540, 140, -1));
 
         bg.add(panelFuncion, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 670, 720));
 
@@ -392,121 +387,168 @@ public class PantallaVerContacto extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void panelBarraMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelBarraMousePressed
-        // TODO add your handling code here:
         
-        xMause = evt.getX();
+        xMause = evt.getX(); //guardar la pocosion del mause con respecto al Jframe
         yMause = evt.getY();
-        
     }//GEN-LAST:event_panelBarraMousePressed
 
     private void panelBarraMouseDragged(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelBarraMouseDragged
-        // TODO add your handling code here:
-        int x = evt.getXOnScreen();
+       
+        int x = evt.getXOnScreen(); //guardar la pocosion del mause con respecto a la pantalla
         int y = evt.getYOnScreen();
-        
-        this.setLocation(x-xMause, y-yMause);
+        this.setLocation(x - xMause, y - yMause); // movimiento suave al arrastrar la ventana 
     }//GEN-LAST:event_panelBarraMouseDragged
 
     private void panelBtnCerrarMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelBtnCerrarMouseEntered
-        // TODO add your handling code here:
+        
         panelBtnCerrar.setBackground(Color.red);
         txtExit.setForeground(Color.white);
-        
     }//GEN-LAST:event_panelBtnCerrarMouseEntered
 
     private void panelBtnCerrarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelBtnCerrarMouseClicked
-        // TODO add your handling code here:
-        System.exit(0);
+        
+        System.exit(0); //salir
     }//GEN-LAST:event_panelBtnCerrarMouseClicked
 
     private void panelBtnCerrarMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelBtnCerrarMouseExited
-        // TODO add your handling code here:
+        
         panelBtnCerrar.setBackground(Color.white);
         txtExit.setForeground(Color.black);
     }//GEN-LAST:event_panelBtnCerrarMouseExited
 
     private void panelBtnMinMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelBtnMinMouseEntered
-        // TODO add your handling code here:
+        
         panelBtnMin.setBackground(Color.blue);
         txtMin.setForeground(Color.white);
     }//GEN-LAST:event_panelBtnMinMouseEntered
 
     private void panelBtnMinMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelBtnMinMouseExited
-        // TODO add your handling code here:
+        
         panelBtnMin.setBackground(Color.white);
         txtMin.setForeground(Color.black);
     }//GEN-LAST:event_panelBtnMinMouseExited
 
     private void panelBtnMinMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelBtnMinMouseClicked
-        // TODO add your handling code here:
+        
         setState(PantallaVerContacto.ICONIFIED);
     }//GEN-LAST:event_panelBtnMinMouseClicked
 
     private void panelBtnRegresarMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelBtnRegresarMousePressed
-        // TODO add your handling code here:
+        
         Point ubicacion = getLocation();
 
         PantallaPrincipal pantaPersonales = new PantallaPrincipal();
         pantaPersonales.setVisible(true);
         pantaPersonales.setLocation(ubicacion);
         this.dispose();
-
     }//GEN-LAST:event_panelBtnRegresarMousePressed
 
     private void panelBtnRegresarMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelBtnRegresarMouseEntered
-        // TODO add your handling code here:
-        panelBtnRegresar.setBackground(new Color(0, 185, 255));
+        
+        panelBtnRegresar.setBackground(new Color(146, 168, 182));
     }//GEN-LAST:event_panelBtnRegresarMouseEntered
 
     private void panelBtnRegresarMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelBtnRegresarMouseExited
-        // TODO add your handling code here:
-        panelBtnRegresar.setBackground(new Color(0, 153, 211));
+        
+        panelBtnRegresar.setBackground(new Color(115, 144, 162));
     }//GEN-LAST:event_panelBtnRegresarMouseExited
 
-    private void boxCedulaEmpresaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_boxCedulaEmpresaActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_boxCedulaEmpresaActionPerformed
+    private void boxEmpresaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_boxEmpresaItemStateChanged
+        
+        List<Empresa> listaEmpresa;
+        String nombre;
+        String itemSeleccionado = (String) boxEmpresa.getSelectedItem(); //guarda el nombre de la empresa seleccionada en el Cbox
+        
+        //importante: Se debe añadir un boton copiar al lado de cada textField para no tener que hacerlo con el comando Ctrl C
+        
+        
+        GestorEmpresas.inicializarGestor("datosEmpresas.bin");
+        listaEmpresa = GestorEmpresas.obtenerEmpresas(); 
 
-    private void fieldCedulaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fieldCedulaActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_fieldCedulaActionPerformed
+        for (Empresa empresa : listaEmpresa) {
+            nombre = empresa.getNombre().trim();
+            itemSeleccionado = itemSeleccionado.trim();
 
-    private void fieldTel1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fieldTel1ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_fieldTel1ActionPerformed
+            // Utiliza equals() para comparar el contenido de las cadenas
+            if (nombre.equals(itemSeleccionado)) {
 
-    private void fieldTel2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fieldTel2ActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_fieldTel2ActionPerformed
+                fieldCedula.setText(empresa.getCedula());
 
-    private void fieldCorreoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fieldCorreoActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_fieldCorreoActionPerformed
+                //Manejo de datos no obligatorios
+                if (empresa.getTelefono1().trim().contentEquals("Digita el numero")) {
 
-    private void fieldContraseñaCorreoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fieldContraseñaCorreoActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_fieldContraseñaCorreoActionPerformed
+                    fieldTel1.setText("No registrado");
+                    fieldTel1.setForeground(Color.gray);
+                } else {
+                    fieldTel1.setText(empresa.getTelefono1());
+                    fieldTel1.setForeground(Color.black);
+                }
+                if (empresa.getTelefono2().trim().contentEquals("Digita el numero")) {
 
-    private void fieldContraseñaGTIActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fieldContraseñaGTIActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_fieldContraseñaGTIActionPerformed
+                    fieldTel2.setText("No registrado");
+                    fieldTel2.setForeground(Color.gray);
+                } else {
+                    fieldTel2.setText(empresa.getTelefono2());
+                    fieldTel2.setForeground(Color.black);
+                }
+                if (empresa.getCorreo().trim().contentEquals("Escribe el correo de la empresa")) {
 
-    private void fieldContraseñaATVActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_fieldContraseñaATVActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_fieldContraseñaATVActionPerformed
+                    fieldCorreo.setText("No registrado");
+                    fieldCorreo.setForeground(Color.gray);
+                } else {
+                    fieldCorreo.setText(empresa.getCorreo());
+                    fieldCorreo.setForeground(Color.black);
+                }
+                if (empresa.getContraseñaCorreo().trim().contentEquals("Contraseña correo")) {
+
+                    fieldContraseñaCorreo.setText("No registrado");
+                    fieldContraseñaCorreo.setForeground(Color.gray);
+                } else {
+                    fieldContraseñaCorreo.setText(empresa.getContraseñaCorreo());
+                    fieldContraseñaCorreo.setForeground(Color.black);
+                }
+                if (empresa.getContraseñaATV().trim().contentEquals("Contraseña ATV")) {
+
+                    fieldContraseñaATV.setText("No registrado");
+                    fieldContraseñaATV.setForeground(Color.gray);
+                } else {
+                    fieldContraseñaATV.setText(empresa.getContraseñaATV());
+                    fieldContraseñaATV.setForeground(Color.black);
+                }
+                if (empresa.getContraseñaGTI().trim().contentEquals("Contraseña GTI")) {
+
+                    fieldContraseñaGTI.setText("No registrado");
+                    fieldContraseñaGTI.setForeground(Color.gray);
+                } else {
+                    fieldContraseñaGTI.setText(empresa.getContraseñaGTI());
+                    fieldContraseñaGTI.setForeground(Color.black);
+                }
+                if (empresa.getContraseñaPlanilla().trim().contentEquals("Contraseña planilla")) {
+
+                    fieldContraseñaPlanilla.setText("No registrado");
+                    fieldContraseñaPlanilla.setForeground(Color.gray);
+
+                } else {
+                    fieldContraseñaPlanilla.setText(empresa.getContraseñaPlanilla());
+                    fieldContraseñaPlanilla.setForeground(Color.black);
+                }
+
+            }
+        }
+    }//GEN-LAST:event_boxEmpresaItemStateChanged
 
     /**
      * @param args the command line arguments
      */
-   
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel bg;
-    private javax.swing.JComboBox<String> boxCedulaEmpresa;
+    private javax.swing.JComboBox<String> boxEmpresa;
     private javax.swing.JTextField fieldCedula;
     private javax.swing.JTextField fieldContraseñaATV;
     private javax.swing.JTextField fieldContraseñaCorreo;
     private javax.swing.JTextField fieldContraseñaGTI;
+    private javax.swing.JTextField fieldContraseñaPlanilla;
     private javax.swing.JTextField fieldCorreo;
     private javax.swing.JTextField fieldTel1;
     private javax.swing.JTextField fieldTel2;
@@ -516,6 +558,7 @@ public class PantallaVerContacto extends javax.swing.JFrame {
     private javax.swing.JSeparator jSeparatorContraseñaATV;
     private javax.swing.JSeparator jSeparatorContraseñaCorreo;
     private javax.swing.JSeparator jSeparatorContraseñaGTI;
+    private javax.swing.JSeparator jSeparatorContraseñaPlanilla;
     private javax.swing.JSeparator jSeparatorCorreo;
     private javax.swing.JSeparator jSeparatorTel1;
     private javax.swing.JSeparator jSeparatorTel2;
@@ -528,6 +571,7 @@ public class PantallaVerContacto extends javax.swing.JFrame {
     private javax.swing.JLabel txtContraseñaATV;
     private javax.swing.JLabel txtContraseñaCorreo;
     private javax.swing.JLabel txtContraseñaGTI;
+    private javax.swing.JLabel txtContraseñaPlanilla;
     private javax.swing.JLabel txtContraseñas;
     private javax.swing.JLabel txtCorreo;
     private javax.swing.JLabel txtExit;

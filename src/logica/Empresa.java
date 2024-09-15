@@ -1,10 +1,9 @@
-
 package logica;
 
 import java.io.Serializable;
 
 public class Empresa implements Serializable {
-    
+
     // Campo serialVersionUID para controlar la compatibilidad de versiones
     private static final long serialVersionUID = 1L;
 
@@ -107,8 +106,5 @@ public class Empresa implements Serializable {
     public String toString() {
         return "Empresa{" + "nombre=" + nombre + ", Cedula=" + Cedula + ", telefono1=" + telefono1 + ", telefono2=" + telefono2 + ", correo=" + correo + ", contrase\u00f1aCorreo=" + contraseñaCorreo + ", contrase\u00f1aGTI=" + contraseñaGTI + ", contrase\u00f1aATV=" + contraseñaATV + ", contrase\u00f1aPlanilla=" + contraseñaPlanilla + '}';
     }
-    
-    
-    
-}
 
+}

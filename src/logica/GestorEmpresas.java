@@ -1,4 +1,3 @@
-
 package logica;
 
 import java.io.*;
@@ -10,21 +9,19 @@ import java.util.List;
  * @author Yadir
  */
 public class GestorEmpresas {
-    
-    
 
-    // Lista estática compartida entre toda la aplicación
+    // Lista estática compartida para toda la aplicación
     private static List<Empresa> listaEmpresas = new ArrayList<>();
     private static String rutaArchivo;
 
-    // Configuración inicial del archivo
+    // Inicializacion del archivo
     public static void inicializarGestor(String nombreArchivo) {
-        String directorioRaiz = System.getProperty("user.dir");
+        String directorioRaiz = System.getProperty("user.dir"); //encuentra la direccion donde esta la aplicacion para manejar una ruta capaz de cambiar
         rutaArchivo = directorioRaiz + File.separator + nombreArchivo;
         listaEmpresas = cargarEmpresas();
     }
 
-    // Cargar las empresas desde el archivo binario
+    // Cargar las empresas desde el archivo bin
     private static List<Empresa> cargarEmpresas() {
         File archivo = new File(rutaArchivo);
         if (!archivo.exists()) {
@@ -39,8 +36,6 @@ public class GestorEmpresas {
         }
     }
 
-    
-    
     // Guardar todas las empresas en el archivo binario
     private static void guardarEmpresas() {
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(rutaArchivo))) {
@@ -58,6 +53,16 @@ public class GestorEmpresas {
         listaEmpresas.add(empresa);
         guardarEmpresas();
         return true;
+    }
+
+    // Buscar una empresa por cédula
+    public static boolean verificarEmpresaPorCedula(String cedula) {
+        for (Empresa empresa : listaEmpresas) {
+            if (empresa.getCedula().equals(cedula)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     // Buscar una empresa por cédula
