@@ -147,20 +147,20 @@ public class PantallaPrincipal extends javax.swing.JFrame {
 
         imgFondo.setFont(new java.awt.Font("Roboto Light", 0, 24)); // NOI18N
         imgFondo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        imgFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/fondoPrincipal.jpeg"))); // NOI18N
+        imgFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/fondoPrincipal.jpeg"))); // NOI18N
         bg.add(imgFondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 0, 330, 720));
 
         panelFuncion.setBackground(new java.awt.Color(255, 255, 255));
         panelFuncion.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        iconLibreta.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/IconV5.jpeg"))); // NOI18N
+        iconLibreta.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/Icon.jpeg"))); // NOI18N
         iconLibreta.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(150, 62, 62), 1, true));
         panelFuncion.add(iconLibreta, new org.netbeans.lib.awtextra.AbsoluteConstraints(74, 60, 70, 70));
 
         tituloPrincipal.setFont(new java.awt.Font("Roboto Black", 1, 24)); // NOI18N
         tituloPrincipal.setForeground(new java.awt.Color(0, 0, 0));
         tituloPrincipal.setText("LIBRETA DE CONTACTOS");
-        panelFuncion.add(tituloPrincipal, new org.netbeans.lib.awtextra.AbsoluteConstraints(155, 60, 295, 75));
+        panelFuncion.add(tituloPrincipal, new org.netbeans.lib.awtextra.AbsoluteConstraints(155, 60, 330, 75));
 
         panelNuevoContacto.setBackground(new java.awt.Color(79, 89, 125));
         panelNuevoContacto.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));

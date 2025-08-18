@@ -4,8 +4,9 @@ import java.awt.Color;
 import java.awt.Point;
 import java.util.List;
 import javax.swing.SwingUtilities;
-import logica.Empresa;
-import logica.GestorEmpresas;
+import empresa.Empresa;
+import empresa.GestorEmpresas;
+import util.ClickParaCopiar;
 
 /**
  *
@@ -14,6 +15,7 @@ import logica.GestorEmpresas;
 public class PantallaVerContacto extends javax.swing.JFrame {
 
     int xMause, yMause;
+    
 
     /**
      * Creates new form PantallaPrincipal
@@ -35,8 +37,17 @@ public class PantallaVerContacto extends javax.swing.JFrame {
             nombre = empresa.getNombre();
             boxEmpresa.addItem(nombre);
         }
-
-        //boxEmpresa.setSelectedIndex(-1); 
+        
+        // Copiar al porta papeles
+        ClickParaCopiar.activar(fieldCedula);
+        ClickParaCopiar.activar(fieldTel1);
+        ClickParaCopiar.activar(fieldTel2);
+        ClickParaCopiar.activar(fieldCorreo);
+        ClickParaCopiar.activar(fieldContraseñaCorreo);
+        ClickParaCopiar.activar(fieldContraseñaGTI);
+        ClickParaCopiar.activar(fieldContraseñaATV);
+        ClickParaCopiar.activar(fieldContraseñaPlanilla);
+  
     }
 
     /**
@@ -175,7 +186,7 @@ public class PantallaVerContacto extends javax.swing.JFrame {
 
         imgFondo.setFont(new java.awt.Font("Roboto Light", 0, 24)); // NOI18N
         imgFondo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        imgFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/fondoVerContacto.jpeg"))); // NOI18N
+        imgFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/fondoVerContacto.jpeg"))); // NOI18N
         bg.add(imgFondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 0, 330, 720));
 
         panelFuncion.setBackground(new java.awt.Color(255, 255, 255));
@@ -196,15 +207,15 @@ public class PantallaVerContacto extends javax.swing.JFrame {
                 boxEmpresaItemStateChanged(evt);
             }
         });
-        panelFuncion.add(boxEmpresa, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 136, 280, 20));
+        panelFuncion.add(boxEmpresa, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 140, 280, 20));
 
-        txtNombreEmpresa.setFont(new java.awt.Font("Roboto Black", 0, 14)); // NOI18N
+        txtNombreEmpresa.setFont(new java.awt.Font("Roboto Black", 1, 14)); // NOI18N
         txtNombreEmpresa.setForeground(new java.awt.Color(0, 0, 0));
         txtNombreEmpresa.setText("Nombre de la empresa ");
-        panelFuncion.add(txtNombreEmpresa, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 140, 150, 20));
+        panelFuncion.add(txtNombreEmpresa, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 140, 170, 20));
 
         jSeparator1.setBackground(new java.awt.Color(0, 0, 0));
-        panelFuncion.add(jSeparator1, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 170, 250, -1));
+        panelFuncion.add(jSeparator1, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 166, 280, 10));
 
         txtCedula.setFont(new java.awt.Font("Roboto Light", 1, 14)); // NOI18N
         txtCedula.setForeground(new java.awt.Color(0, 0, 0));
@@ -216,6 +227,7 @@ public class PantallaVerContacto extends javax.swing.JFrame {
         fieldCedula.setFont(new java.awt.Font("Roboto Light", 1, 12)); // NOI18N
         fieldCedula.setForeground(new java.awt.Color(0, 0, 0));
         fieldCedula.setBorder(null);
+        fieldCedula.setFocusable(false);
         panelFuncion.add(fieldCedula, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 240, 190, 30));
 
         jSeparatorCedula.setBackground(new java.awt.Color(0, 0, 0));
@@ -231,6 +243,7 @@ public class PantallaVerContacto extends javax.swing.JFrame {
         fieldTel1.setFont(new java.awt.Font("Roboto Light", 1, 12)); // NOI18N
         fieldTel1.setForeground(new java.awt.Color(0, 0, 0));
         fieldTel1.setBorder(null);
+        fieldTel1.setFocusable(false);
         panelFuncion.add(fieldTel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 310, 150, 30));
 
         jSeparatorTel1.setBackground(new java.awt.Color(0, 0, 0));
@@ -241,6 +254,7 @@ public class PantallaVerContacto extends javax.swing.JFrame {
         fieldTel2.setFont(new java.awt.Font("Roboto Light", 1, 12)); // NOI18N
         fieldTel2.setForeground(new java.awt.Color(0, 0, 0));
         fieldTel2.setBorder(null);
+        fieldTel2.setFocusable(false);
         panelFuncion.add(fieldTel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 310, 150, 30));
 
         jSeparatorTel2.setBackground(new java.awt.Color(0, 0, 0));
@@ -256,6 +270,7 @@ public class PantallaVerContacto extends javax.swing.JFrame {
         fieldCorreo.setFont(new java.awt.Font("Roboto Light", 1, 12)); // NOI18N
         fieldCorreo.setForeground(new java.awt.Color(0, 0, 0));
         fieldCorreo.setBorder(null);
+        fieldCorreo.setFocusable(false);
         panelFuncion.add(fieldCorreo, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 390, 380, 30));
 
         jSeparatorCorreo.setBackground(new java.awt.Color(0, 0, 0));
@@ -311,6 +326,7 @@ public class PantallaVerContacto extends javax.swing.JFrame {
         fieldContraseñaCorreo.setFont(new java.awt.Font("Roboto Light", 1, 12)); // NOI18N
         fieldContraseñaCorreo.setForeground(new java.awt.Color(0, 0, 0));
         fieldContraseñaCorreo.setBorder(null);
+        fieldContraseñaCorreo.setFocusable(false);
         panelFuncion.add(fieldContraseñaCorreo, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 510, 140, 30));
 
         txtContraseñaCorreo.setFont(new java.awt.Font("Roboto", 0, 14)); // NOI18N
@@ -333,6 +349,7 @@ public class PantallaVerContacto extends javax.swing.JFrame {
         fieldContraseñaGTI.setFont(new java.awt.Font("Roboto Light", 1, 12)); // NOI18N
         fieldContraseñaGTI.setForeground(new java.awt.Color(0, 0, 0));
         fieldContraseñaGTI.setBorder(null);
+        fieldContraseñaGTI.setFocusable(false);
         panelFuncion.add(fieldContraseñaGTI, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 510, 140, 30));
 
         jSeparatorContraseñaGTI.setBackground(new java.awt.Color(0, 0, 0));
@@ -349,6 +366,7 @@ public class PantallaVerContacto extends javax.swing.JFrame {
         fieldContraseñaATV.setFont(new java.awt.Font("Roboto Light", 1, 12)); // NOI18N
         fieldContraseñaATV.setForeground(new java.awt.Color(0, 0, 0));
         fieldContraseñaATV.setBorder(null);
+        fieldContraseñaATV.setFocusable(false);
         panelFuncion.add(fieldContraseñaATV, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 510, 140, 30));
 
         jSeparatorContraseñaATV.setBackground(new java.awt.Color(0, 0, 0));
@@ -365,6 +383,7 @@ public class PantallaVerContacto extends javax.swing.JFrame {
         fieldContraseñaPlanilla.setFont(new java.awt.Font("Roboto Light", 1, 12)); // NOI18N
         fieldContraseñaPlanilla.setForeground(new java.awt.Color(0, 0, 0));
         fieldContraseñaPlanilla.setBorder(null);
+        fieldContraseñaPlanilla.setFocusable(false);
         panelFuncion.add(fieldContraseñaPlanilla, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 510, 140, 30));
 
         jSeparatorContraseñaPlanilla.setBackground(new java.awt.Color(0, 0, 0));

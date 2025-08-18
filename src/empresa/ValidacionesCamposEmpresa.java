@@ -1,4 +1,4 @@
-package logica;
+package empresa;
 
 import java.awt.Color;
 import javax.swing.JTextField;
@@ -7,7 +7,7 @@ import javax.swing.JTextField;
  *
  * @author Yadir
  */
-public class Util {
+public class ValidacionesCamposEmpresa {
 
     // Validar el nombre de la empresa 
     public static boolean validarNombre(String nombreEmpresa) {
@@ -27,7 +27,7 @@ public class Util {
 
 // Validar el correo de la empresa
     public static boolean validarCorreo(JTextField fieldCorreo, String correo) {
-        if (correo.isEmpty() || correo.trim().equalsIgnoreCase("Escribe el correo de la empresa")) {
+        if (correo.isEmpty() || correo.trim().equalsIgnoreCase("Escribe el correo de la empresa (ejemplo@gmail.com)")) {
             //fieldCorreo.setText("Escribe el correo de la empresa");
             //fieldCorreo.setForeground(Color.gray); // No es campo obligatorio
             return true;
@@ -52,22 +52,6 @@ public class Util {
             return false; // Retornar false si el correo es inválido
         }
         return true; // Todos los datos son válidos
-    }
-
-    // Método para limpiar el placeholder si coincide con el texto predeterminado
-    public static void limpiarPlaceholder(JTextField field, String placeholder) {
-        if (field.getText().trim().equalsIgnoreCase(placeholder)) {
-            field.setText("");
-            field.setForeground(Color.black);
-        }
-    }
-
-    // Método para establecer el placeholder si el campo está vacío
-    public static void establecerPlaceholder(JTextField field, String placeholder) {
-        if (field.getText().trim().isEmpty()) {
-            field.setText(placeholder);
-            field.setForeground(Color.gray);
-        }
     }
 
 }

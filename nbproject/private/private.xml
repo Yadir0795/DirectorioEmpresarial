@@ -3,12 +3,12 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/C:/Users/Yadir/Desktop/Libro%20De%20Contactos/src/gui/PantallaVerContacto.java</file>
-            <file>file:/C:/Users/Yadir/Desktop/Libro%20De%20Contactos/src/gui/PantallaNuevoContacto.java</file>
-            <file>file:/C:/Users/Yadir/Desktop/Libro%20De%20Contactos/src/logica/Util.java</file>
-            <file>file:/C:/Users/Yadir/Desktop/Libro%20De%20Contactos/src/gui/PantallaEditarContacto.java</file>
-            <file>file:/C:/Users/Yadir/Desktop/Libro%20De%20Contactos/src/gui/PantallaPrincipal.java</file>
-            <file>file:/C:/Users/Yadir/Desktop/Libro%20De%20Contactos/src/logica/LibroDeContactos.java</file>
+            <file>file:/C:/Users/Sofia/Desktop/Libro/src/util/ManejoPlaceHolder.java</file>
+            <file>file:/C:/Users/Sofia/Desktop/Libro/src/gui/PantallaNuevoContacto.java</file>
+            <file>file:/C:/Users/Sofia/Desktop/Libro/src/main/LibroDeContactos.java</file>
+            <file>file:/C:/Users/Sofia/Desktop/Libro/src/util/PlaceHolderManager.java</file>
+            <file>file:/C:/Users/Sofia/Desktop/Libro/src/empresa/Empresa.java</file>
+            <file>file:/C:/Users/Sofia/Desktop/Libro/src/util/ClickParaCopiar.java</file>
         </group>
     </open-files>
 </project-private>

@@ -1,4 +1,4 @@
-package logica;
+package empresa;
 
 import java.io.Serializable;
 
@@ -17,7 +17,8 @@ public class Empresa implements Serializable {
     private String contraseñaATV;
     private String contraseñaPlanilla;
 
-    public Empresa(String nombre, String Cedula, String telefono1, String telefono2, String correo, String contraseñaCorreo, String contraseñaGTI, String contraseñaATV, String contraseñaPlanilla) {
+    public Empresa(String nombre, String Cedula, String telefono1, String telefono2, String correo, 
+                   String contraseñaCorreo, String contraseñaGTI, String contraseñaATV, String contraseñaPlanilla) {
         this.nombre = nombre;
         this.Cedula = Cedula;
         this.telefono1 = telefono1;

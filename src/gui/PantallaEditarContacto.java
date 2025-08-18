@@ -1,13 +1,14 @@
 package gui;
 
+import empresa.ValidacionesCamposEmpresa;
 import java.awt.Color;
 import java.awt.Point;
 import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
-import logica.Empresa;
-import logica.GestorEmpresas;
-import logica.Util;
+import empresa.Empresa;
+import empresa.GestorEmpresas;
+import util.*;
 
 /**
  *
@@ -25,21 +26,30 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
         initComponents();
         SwingUtilities.invokeLater(() -> this.requestFocusInWindow()); //quitar foco de los field
 
+        //Rellenar comboBox -> inicializa la lista para poder actualizar el Cbox con las empresas guardadas
         List<Empresa> listaEmpresa;
         String nombre;
         SwingUtilities.invokeLater(() -> this.requestFocusInWindow());
-
-        //Rellenar comboBox
-        GestorEmpresas.inicializarGestor("datosEmpresas.bin"); //inicializa la lista para poder actualizar el Cbox con las empresas guardadas
-
+        GestorEmpresas.inicializarGestor("datosEmpresas.bin"); 
         listaEmpresa = GestorEmpresas.obtenerEmpresas();
 
         for (Empresa empresa : listaEmpresa) {
-
+            
             nombre = empresa.getNombre();
             boxEmpresa.addItem(nombre);
         }
-
+      
+         // Registrar todos los campos
+        PlaceHolderManager phManager = new PlaceHolderManager();
+        phManager.registrar(fieldNombreEmpresa, "Escribe el nombre de la empresa nueva");
+        phManager.registrar(fieldCedula, "Escribe la cedula");
+        phManager.registrar(fieldTel1, "Digita el numero");
+        phManager.registrar(fieldTel2, "Digita el numero");
+        phManager.registrar(fieldCorreo, "Escribe el correo de la empresa (ejemplo@gmail.com)");
+        phManager.registrar(fieldContraseñaCorreo, "Contraseña correo");
+        phManager.registrar(fieldContraseñaGTI, "Contraseña GTI");
+        phManager.registrar(fieldContraseñaATV, "Contraseña ATV");
+        phManager.registrar(fieldContraseñaPlanilla, "Contraseña planilla");
     }
 
     /**
@@ -184,7 +194,7 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
 
         imgFondo.setFont(new java.awt.Font("Roboto Light", 0, 24)); // NOI18N
         imgFondo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        imgFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recursos/fondoEditarContacto.jpeg"))); // NOI18N
+        imgFondo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/img/fondoEditarContacto.jpeg"))); // NOI18N
         bg.add(imgFondo, new org.netbeans.lib.awtextra.AbsoluteConstraints(670, 0, 330, 720));
 
         panelFuncion.setBackground(new java.awt.Color(255, 255, 255));
@@ -221,11 +231,6 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
         fieldNombreEmpresa.setForeground(new java.awt.Color(153, 153, 153));
         fieldNombreEmpresa.setText("Escribe el nombre de la empresa nueva");
         fieldNombreEmpresa.setBorder(null);
-        fieldNombreEmpresa.addFocusListener(new java.awt.event.FocusAdapter() {
-            public void focusGained(java.awt.event.FocusEvent evt) {
-                fieldNombreEmpresaFocusGained(evt);
-            }
-        });
         panelFuncion.add(fieldNombreEmpresa, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 210, 380, 30));
 
         jSeparator1.setBackground(new java.awt.Color(0, 0, 0));
@@ -237,15 +242,12 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
         panelFuncion.add(txtCedula, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 260, 170, -1));
 
         fieldCedula.setEditable(false);
-        fieldCedula.setFont(new java.awt.Font("Roboto Light", 0, 12)); // NOI18N
+        fieldCedula.setFont(new java.awt.Font("Roboto Light", 1, 12)); // NOI18N
         fieldCedula.setForeground(new java.awt.Color(153, 153, 153));
         fieldCedula.setText("Escribe la cedula");
+        fieldCedula.setToolTipText("Campo no editable");
         fieldCedula.setBorder(null);
-        fieldCedula.addFocusListener(new java.awt.event.FocusAdapter() {
-            public void focusGained(java.awt.event.FocusEvent evt) {
-                fieldCedulaFocusGained(evt);
-            }
-        });
+        fieldCedula.setFocusable(false);
         fieldCedula.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
                 fieldCedulaKeyTyped(evt);
@@ -265,11 +267,6 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
         fieldTel1.setForeground(new java.awt.Color(153, 153, 153));
         fieldTel1.setText("Digita el numero");
         fieldTel1.setBorder(null);
-        fieldTel1.addFocusListener(new java.awt.event.FocusAdapter() {
-            public void focusGained(java.awt.event.FocusEvent evt) {
-                fieldTel1FocusGained(evt);
-            }
-        });
         fieldTel1.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
                 fieldTel1KeyTyped(evt);
@@ -284,11 +281,6 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
         fieldTel2.setForeground(new java.awt.Color(153, 153, 153));
         fieldTel2.setText("Digita el numero");
         fieldTel2.setBorder(null);
-        fieldTel2.addFocusListener(new java.awt.event.FocusAdapter() {
-            public void focusGained(java.awt.event.FocusEvent evt) {
-                fieldTel2FocusGained(evt);
-            }
-        });
         fieldTel2.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyTyped(java.awt.event.KeyEvent evt) {
                 fieldTel2KeyTyped(evt);
@@ -306,13 +298,8 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
 
         fieldCorreo.setFont(new java.awt.Font("Roboto Light", 0, 12)); // NOI18N
         fieldCorreo.setForeground(new java.awt.Color(153, 153, 153));
-        fieldCorreo.setText("Escribe el correo de la empresa");
+        fieldCorreo.setText("Escribe el correo de la empresa (ejemplo@gmail.com)");
         fieldCorreo.setBorder(null);
-        fieldCorreo.addFocusListener(new java.awt.event.FocusAdapter() {
-            public void focusGained(java.awt.event.FocusEvent evt) {
-                fieldCorreoFocusGained(evt);
-            }
-        });
         panelFuncion.add(fieldCorreo, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 450, 380, 30));
 
         jSeparatorCorreo.setBackground(new java.awt.Color(0, 0, 0));
@@ -327,11 +314,6 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
         fieldContraseñaCorreo.setForeground(new java.awt.Color(153, 153, 153));
         fieldContraseñaCorreo.setText("Contraseña correo");
         fieldContraseñaCorreo.setBorder(null);
-        fieldContraseñaCorreo.addFocusListener(new java.awt.event.FocusAdapter() {
-            public void focusGained(java.awt.event.FocusEvent evt) {
-                fieldContraseñaCorreoFocusGained(evt);
-            }
-        });
         panelFuncion.add(fieldContraseñaCorreo, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 560, 140, 30));
 
         txtContraseñaCorreo.setFont(new java.awt.Font("Roboto", 0, 14)); // NOI18N
@@ -353,11 +335,6 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
         fieldContraseñaGTI.setForeground(new java.awt.Color(153, 153, 153));
         fieldContraseñaGTI.setText("Contraseña GTI");
         fieldContraseñaGTI.setBorder(null);
-        fieldContraseñaGTI.addFocusListener(new java.awt.event.FocusAdapter() {
-            public void focusGained(java.awt.event.FocusEvent evt) {
-                fieldContraseñaGTIFocusGained(evt);
-            }
-        });
         panelFuncion.add(fieldContraseñaGTI, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 560, 140, 30));
 
         jSeparatorContraseñaGTI.setBackground(new java.awt.Color(0, 0, 0));
@@ -373,11 +350,6 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
         fieldContraseñaATV.setForeground(new java.awt.Color(153, 153, 153));
         fieldContraseñaATV.setText("Contraseña ATV");
         fieldContraseñaATV.setBorder(null);
-        fieldContraseñaATV.addFocusListener(new java.awt.event.FocusAdapter() {
-            public void focusGained(java.awt.event.FocusEvent evt) {
-                fieldContraseñaATVFocusGained(evt);
-            }
-        });
         panelFuncion.add(fieldContraseñaATV, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 560, 140, 30));
 
         jSeparatorContraseñaATV.setBackground(new java.awt.Color(0, 0, 0));
@@ -393,11 +365,6 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
         fieldContraseñaPlanilla.setForeground(new java.awt.Color(153, 153, 153));
         fieldContraseñaPlanilla.setText("Contraseña planilla");
         fieldContraseñaPlanilla.setBorder(null);
-        fieldContraseñaPlanilla.addFocusListener(new java.awt.event.FocusAdapter() {
-            public void focusGained(java.awt.event.FocusEvent evt) {
-                fieldContraseñaPlanillaFocusGained(evt);
-            }
-        });
         panelFuncion.add(fieldContraseñaPlanilla, new org.netbeans.lib.awtextra.AbsoluteConstraints(500, 560, 140, 30));
 
         jSeparatorContraseñaPlanilla.setBackground(new java.awt.Color(0, 0, 0));
@@ -586,27 +553,21 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
         String contraseñaPlanilla = fieldContraseñaPlanilla.getText().trim();
 
         //Placeholder con btn guardar
-        if (!Util.validarNombre(nombre)) { //validacion por ser campo requerido
+        if (!ValidacionesCamposEmpresa.validarNombre(nombre)) { //validacion por ser campo requerido
             fieldNombreEmpresa.setText("Escribe el nombre de la empresa nueva");
             fieldNombreEmpresa.setForeground(Color.red); //resaltado de campo requerido
         }
-        if (!Util.validarCedula(cedula)) { //validacion por ser campo requerido
+        if (!ValidacionesCamposEmpresa.validarCedula(cedula)) { //validacion por ser campo requerido
             fieldCedula.setText("Escribe la cedula");
             fieldCedula.setForeground(Color.red);
         }
-        if (correo.trim().isEmpty() || correo.trim().equalsIgnoreCase("Escribe el correo de la empresa")) {
-            fieldCorreo.setText("Escribe el correo de la empresa");
+        if (correo.trim().isEmpty() || correo.trim().equalsIgnoreCase("Escribe el correo de la empresa (ejemplo@gmail.com)")) {
+            fieldCorreo.setText("Escribe el correo de la empresa (ejemplo@gmail.com)");
             fieldCorreo.setForeground(Color.gray);//no es campo obligatorio
         } else if (!correo.matches("^[\\w.%+-]+@[\\w.-]+\\.[a-zA-Z]{2,}$")) {
-            fieldCorreo.setText("Correo inválido. Por favor, ingresa un correo válido.");
+            fieldCorreo.setText("Escribe el correo de la empresa (ejemplo@gmail.com)");
             fieldCorreo.setForeground(Color.red); //Pero si se valida una entrada correcta -> ejemplo@gmail.com
         }
-        Util.establecerPlaceholder(fieldTel1, "Digita el numero");
-        Util.establecerPlaceholder(fieldTel2, "Digita el numero");
-        Util.establecerPlaceholder(fieldCorreo, "Escribe el correo de la empresa");
-        Util.establecerPlaceholder(fieldContraseñaGTI, "Contraseña GTI");
-        Util.establecerPlaceholder(fieldContraseñaATV, "Contraseña ATV");
-        Util.establecerPlaceholder(fieldContraseñaPlanilla, "Contraseña planilla");
         
         SwingUtilities.invokeLater(() -> this.requestFocusInWindow());
         nombre = fieldNombreEmpresa.getText().trim();
@@ -619,7 +580,7 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
         contraseñaATV = fieldContraseñaATV.getText().trim();
         contraseñaPlanilla = fieldContraseñaPlanilla.getText().trim();
         //actualizar datos datos
-        if (Util.validarDatos(nombre, cedula, fieldCorreo, correo)) {
+        if (ValidacionesCamposEmpresa.validarDatos(nombre, cedula, fieldCorreo, correo)) {
             Empresa datosEmpresa = new Empresa(nombre, cedula, telefono1, telefono2, correo, contraseñaCorreo, contraseñaGTI, contraseñaATV, contraseñaPlanilla);
 
             GestorEmpresas.inicializarGestor("datosEmpresas.bin");
@@ -657,82 +618,6 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
         panelBtnRegresar.setBackground(new Color(225, 221, 204)); //efecto color btn regresar
     }//GEN-LAST:event_panelBtnRegresarMouseEntered
 
-    private void fieldContraseñaPlanillaFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_fieldContraseñaPlanillaFocusGained
-        //Limpiar placeholder
-        Util.limpiarPlaceholder(fieldContraseñaPlanilla, "Contraseña planilla");
-
-        // Establecer placeholders para campos vacíos
-        Util.establecerPlaceholder(fieldNombreEmpresa, "Escribe el nombre de la empresa nueva");
-        Util.establecerPlaceholder(fieldCedula, "Escribe la cedula");
-        Util.establecerPlaceholder(fieldTel1, "Digita el numero");
-        Util.establecerPlaceholder(fieldTel2, "Digita el numero");
-        Util.establecerPlaceholder(fieldContraseñaCorreo, "Contraseña correo");
-        Util.establecerPlaceholder(fieldContraseñaGTI, "Contraseña GTI");
-        Util.establecerPlaceholder(fieldContraseñaATV, "Contraseña ATV");
-        Util.establecerPlaceholder(fieldCorreo, "Escribe el correo de la empresa");
-    }//GEN-LAST:event_fieldContraseñaPlanillaFocusGained
-
-    private void fieldContraseñaATVFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_fieldContraseñaATVFocusGained
-        //Limpiar placeholder
-        Util.limpiarPlaceholder(fieldContraseñaATV, "Contraseña ATV");
-
-        // Establecer placeholders para campos vacíos
-        Util.establecerPlaceholder(fieldNombreEmpresa, "Escribe el nombre de la empresa nueva");
-        Util.establecerPlaceholder(fieldCedula, "Escribe la cedula");
-        Util.establecerPlaceholder(fieldTel1, "Digita el numero");
-        Util.establecerPlaceholder(fieldTel2, "Digita el numero");
-        Util.establecerPlaceholder(fieldContraseñaCorreo, "Contraseña correo");
-        Util.establecerPlaceholder(fieldContraseñaGTI, "Contraseña GTI");
-        Util.establecerPlaceholder(fieldContraseñaPlanilla, "Contraseña planilla");
-        Util.establecerPlaceholder(fieldCorreo, "Escribe el correo de la empresa");
-    }//GEN-LAST:event_fieldContraseñaATVFocusGained
-
-    private void fieldContraseñaGTIFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_fieldContraseñaGTIFocusGained
-        //Limpiar placeholder
-        Util.limpiarPlaceholder(fieldContraseñaGTI, "Contraseña GTI");
-
-        // Establecer placeholders para campos vacíos
-        Util.establecerPlaceholder(fieldNombreEmpresa, "Escribe el nombre de la empresa nueva");
-        Util.establecerPlaceholder(fieldCedula, "Escribe la cedula");
-        Util.establecerPlaceholder(fieldTel1, "Digita el numero");
-        Util.establecerPlaceholder(fieldTel2, "Digita el numero");
-        Util.establecerPlaceholder(fieldContraseñaCorreo, "Contraseña correo");
-        Util.establecerPlaceholder(fieldContraseñaATV, "Contraseña ATV");
-        Util.establecerPlaceholder(fieldContraseñaPlanilla, "Contraseña planilla");
-        Util.establecerPlaceholder(fieldCorreo, "Escribe el correo de la empresa");
-    }//GEN-LAST:event_fieldContraseñaGTIFocusGained
-
-    private void fieldContraseñaCorreoFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_fieldContraseñaCorreoFocusGained
-        //Limpiar placeholder
-        Util.limpiarPlaceholder(fieldContraseñaCorreo, "Contraseña correo");
-
-        // Establecer placeholders para campos vacíos
-        Util.establecerPlaceholder(fieldNombreEmpresa, "Escribe el nombre de la empresa nueva");
-        Util.establecerPlaceholder(fieldCedula, "Escribe la cedula");
-        Util.establecerPlaceholder(fieldTel1, "Digita el numero");
-        Util.establecerPlaceholder(fieldTel2, "Digita el numero");
-        Util.establecerPlaceholder(fieldContraseñaGTI, "Contraseña GTI");
-        Util.establecerPlaceholder(fieldContraseñaATV, "Contraseña ATV");
-        Util.establecerPlaceholder(fieldContraseñaPlanilla, "Contraseña planilla");
-        Util.establecerPlaceholder(fieldCorreo, "Escribe el correo de la empresa");
-    }//GEN-LAST:event_fieldContraseñaCorreoFocusGained
-
-    private void fieldCorreoFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_fieldCorreoFocusGained
-        //Limpiar placeholder
-        Util.limpiarPlaceholder(fieldCorreo, "Escribe el correo de la empresa");
-        Util.limpiarPlaceholder(fieldCorreo, "Correo inválido. Por favor, ingresa un correo válido.");
-
-        // Establecer placeholders para campos vacíos
-        Util.establecerPlaceholder(fieldNombreEmpresa, "Escribe el nombre de la empresa nueva");
-        Util.establecerPlaceholder(fieldCedula, "Escribe la cedula");
-        Util.establecerPlaceholder(fieldTel1, "Digita el numero");
-        Util.establecerPlaceholder(fieldTel2, "Digita el numero");
-        Util.establecerPlaceholder(fieldContraseñaCorreo, "Contraseña correo");
-        Util.establecerPlaceholder(fieldContraseñaGTI, "Contraseña GTI");
-        Util.establecerPlaceholder(fieldContraseñaATV, "Contraseña ATV");
-        Util.establecerPlaceholder(fieldContraseñaPlanilla, "Contraseña planilla");
-    }//GEN-LAST:event_fieldCorreoFocusGained
-
     private void fieldTel2KeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_fieldTel2KeyTyped
         // TODO add your handling code here:
         int key = evt.getKeyChar();
@@ -741,21 +626,6 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
             evt.consume();
         }
     }//GEN-LAST:event_fieldTel2KeyTyped
-
-    private void fieldTel2FocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_fieldTel2FocusGained
-        //Limpiar placeholder
-        Util.limpiarPlaceholder(fieldTel2, "Digita el numero");
-
-        // Establecer placeholders para campos vacíos
-        Util.establecerPlaceholder(fieldNombreEmpresa, "Escribe el nombre de la empresa nueva");
-        Util.establecerPlaceholder(fieldCedula, "Escribe la cedula");
-        Util.establecerPlaceholder(fieldTel1, "Digita el numero");
-        Util.establecerPlaceholder(fieldCorreo, "Escribe el correo de la empresa");
-        Util.establecerPlaceholder(fieldContraseñaCorreo, "Contraseña correo");
-        Util.establecerPlaceholder(fieldContraseñaGTI, "Contraseña GTI");
-        Util.establecerPlaceholder(fieldContraseñaATV, "Contraseña ATV");
-        Util.establecerPlaceholder(fieldContraseñaPlanilla, "Contraseña planilla");
-    }//GEN-LAST:event_fieldTel2FocusGained
 
     private void fieldTel1KeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_fieldTel1KeyTyped
         
@@ -766,21 +636,6 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_fieldTel1KeyTyped
 
-    private void fieldTel1FocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_fieldTel1FocusGained
-        //Limpiar placeholder
-        Util.limpiarPlaceholder(fieldTel1, "Digita el numero");
-
-        // Establecer placeholders para campos vacíos
-        Util.establecerPlaceholder(fieldNombreEmpresa, "Escribe el nombre de la empresa nueva");
-        Util.establecerPlaceholder(fieldCedula, "Escribe la cedula");
-        Util.establecerPlaceholder(fieldTel2, "Digita el numero");
-        Util.establecerPlaceholder(fieldCorreo, "Escribe el correo de la empresa");
-        Util.establecerPlaceholder(fieldContraseñaCorreo, "Contraseña correo");
-        Util.establecerPlaceholder(fieldContraseñaGTI, "Contraseña GTI");
-        Util.establecerPlaceholder(fieldContraseñaATV, "Contraseña ATV");
-        Util.establecerPlaceholder(fieldContraseñaPlanilla, "Contraseña planilla");
-    }//GEN-LAST:event_fieldTel1FocusGained
-
     private void fieldCedulaKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_fieldCedulaKeyTyped
 
         int key = evt.getKeyChar(); //solo permitir numero en el textField
@@ -789,36 +644,6 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
             evt.consume();
         }
     }//GEN-LAST:event_fieldCedulaKeyTyped
-
-    private void fieldCedulaFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_fieldCedulaFocusGained
-        //Limpiar placeholder
-        Util.limpiarPlaceholder(fieldCedula, "Escribe la cedula");
-
-        // Establecer placeholders para campos vacíos
-        Util.establecerPlaceholder(fieldNombreEmpresa, "Escribe el nombre de la empresa nueva");
-        Util.establecerPlaceholder(fieldTel1, "Digita el numero");
-        Util.establecerPlaceholder(fieldTel2, "Digita el numero");
-        Util.establecerPlaceholder(fieldCorreo, "Escribe el correo de la empresa");
-        Util.establecerPlaceholder(fieldContraseñaCorreo, "Contraseña correo");
-        Util.establecerPlaceholder(fieldContraseñaGTI, "Contraseña GTI");
-        Util.establecerPlaceholder(fieldContraseñaATV, "Contraseña ATV");
-        Util.establecerPlaceholder(fieldContraseñaPlanilla, "Contraseña planilla");
-    }//GEN-LAST:event_fieldCedulaFocusGained
-
-    private void fieldNombreEmpresaFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_fieldNombreEmpresaFocusGained
-        //Limpiar placeholders
-        Util.limpiarPlaceholder(fieldNombreEmpresa, "Escribe el nombre de la empresa nueva");
-
-        // Establecer placeholders para campos vacíos
-        Util.establecerPlaceholder(fieldCedula, "Escribe la cedula");
-        Util.establecerPlaceholder(fieldTel1, "Digita el numero");
-        Util.establecerPlaceholder(fieldTel2, "Digita el numero");
-        Util.establecerPlaceholder(fieldCorreo, "Escribe el correo de la empresa");
-        Util.establecerPlaceholder(fieldContraseñaCorreo, "Contraseña correo");
-        Util.establecerPlaceholder(fieldContraseñaGTI, "Contraseña GTI");
-        Util.establecerPlaceholder(fieldContraseñaATV, "Contraseña ATV");
-        Util.establecerPlaceholder(fieldContraseñaPlanilla, "Contraseña planilla");
-    }//GEN-LAST:event_fieldNombreEmpresaFocusGained
 
     private void boxEmpresaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_boxEmpresaItemStateChanged
         
@@ -837,32 +662,32 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
             if (nombre.equals(itemSeleccionado)) {
 
                 fieldNombreEmpresa.setText(empresa.getNombre());
-                fieldNombreEmpresa.setForeground(Color.black);
+                fieldNombreEmpresa.setForeground(Color.gray);
 
                 fieldCedula.setText(empresa.getCedula());
                 fieldCedula.setForeground(Color.black);
 
                 //Manejo de datos no obligatorios
                 fieldTel1.setText(empresa.getTelefono1());
-                fieldTel1.setForeground(Color.black);
+                fieldTel1.setForeground(Color.gray);
 
                 fieldTel2.setText(empresa.getTelefono2());
-                fieldTel2.setForeground(Color.black);
+                fieldTel2.setForeground(Color.gray);
 
                 fieldCorreo.setText(empresa.getCorreo());
-                fieldCorreo.setForeground(Color.black);
+                fieldCorreo.setForeground(Color.gray);
 
                 fieldContraseñaCorreo.setText(empresa.getContraseñaCorreo());
-                fieldContraseñaCorreo.setForeground(Color.black);
+                fieldContraseñaCorreo.setForeground(Color.gray);
 
                 fieldContraseñaATV.setText(empresa.getContraseñaATV());
-                fieldContraseñaATV.setForeground(Color.black);
+                fieldContraseñaATV.setForeground(Color.gray);
 
                 fieldContraseñaGTI.setText(empresa.getContraseñaGTI());
-                fieldContraseñaGTI.setForeground(Color.black);
+                fieldContraseñaGTI.setForeground(Color.gray);
 
                 fieldContraseñaPlanilla.setText(empresa.getContraseñaPlanilla());
-                fieldContraseñaPlanilla.setForeground(Color.black);
+                fieldContraseñaPlanilla.setForeground(Color.gray);
 
             }
         }
@@ -875,8 +700,7 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
     }//GEN-LAST:event_panelBtnEliminarMouseEntered
 
     private void panelBtnEliminarMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelBtnEliminarMouseExited
-        
-
+      
         panelBtnEliminar.setBackground(new Color(208, 201, 175)); //efecto color btn regresar
 
     }//GEN-LAST:event_panelBtnEliminarMouseExited

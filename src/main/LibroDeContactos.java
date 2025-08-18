@@ -1,4 +1,4 @@
-package logica;
+package main;
 
 import gui.PantallaPrincipal;
 
