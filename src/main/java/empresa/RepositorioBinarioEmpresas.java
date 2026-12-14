@@ -89,20 +89,22 @@ public class RepositorioBinarioEmpresas implements RepositorioEmpresas {
             return new ArrayList<>();
         }
 
-        try (ObjectInputStream entrada = new ObjectInputStream(new FileInputStream(archivo.toFile()))) {
-            Object contenido = entrada.readObject();
-            if (!(contenido instanceof List<?>)) {
-                throw new IllegalStateException("El archivo de empresas no contiene una lista válida.");
-            }
-
-            List<Empresa> resultado = new ArrayList<>();
-            for (Object elemento : (List<?>) contenido) {
-                if (!(elemento instanceof Empresa)) {
-                    throw new IllegalStateException("El archivo contiene un registro que no es una empresa.");
+        try (FileInputStream archivoEntrada = new FileInputStream(archivo.toFile())) {
+            try (ObjectInputStream entrada = new ObjectInputStream(archivoEntrada)) {
+                Object contenido = entrada.readObject();
+                if (!(contenido instanceof List<?>)) {
+                    throw new IllegalStateException("El archivo de empresas no contiene una lista válida.");
                 }
-                resultado.add((Empresa) elemento);
+
+                List<Empresa> resultado = new ArrayList<>();
+                for (Object elemento : (List<?>) contenido) {
+                    if (!(elemento instanceof Empresa)) {
+                        throw new IllegalStateException("El archivo contiene un registro que no es una empresa.");
+                    }
+                    resultado.add((Empresa) elemento);
+                }
+                return resultado;
             }
-            return resultado;
         } catch (IOException | ClassNotFoundException e) {
             throw new IllegalStateException("No se pudo cargar el archivo de empresas: " + archivo, e);
         }
