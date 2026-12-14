@@ -24,6 +24,7 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
     private final PlaceHolderManager phManager = new PlaceHolderManager();
     private final ServicioEmpresas servicioEmpresas;
     private final List<Empresa> empresasEnCombo;
+    private boolean actualizandoCombo;
 
     /**
      * Creates new form PantallaPrincipal
@@ -658,6 +659,9 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
     }//GEN-LAST:event_fieldCedulaKeyTyped
 
     private void boxEmpresaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_boxEmpresaItemStateChanged
+        if (actualizandoCombo) {
+            return;
+        }
         if (evt.getStateChange() != java.awt.event.ItemEvent.SELECTED) {
             return;
         }
@@ -711,8 +715,14 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
         }
         empresasEnCombo.set(indiceSeleccionado, empresa);
         DefaultComboBoxModel<String> modelo = (DefaultComboBoxModel<String>) boxEmpresa.getModel();
-        modelo.setElementAt(etiquetaEmpresa(empresa), indiceSeleccionado);
-        boxEmpresa.setSelectedIndex(indiceSeleccionado);
+        actualizandoCombo = true;
+        try {
+            modelo.removeElementAt(indiceSeleccionado);
+            modelo.insertElementAt(etiquetaEmpresa(empresa), indiceSeleccionado);
+            boxEmpresa.setSelectedIndex(indiceSeleccionado);
+        } finally {
+            actualizandoCombo = false;
+        }
     }
 
     private void panelBtnEliminarMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelBtnEliminarMouseEntered
