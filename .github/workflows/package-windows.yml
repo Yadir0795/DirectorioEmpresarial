@@ -1,0 +1,70 @@
+name: Windows installer
+
+on:
+  push:
+    branches:
+      - codex/modernizacion
+    paths:
+      - "pom.xml"
+      - "src/**"
+      - ".github/workflows/package-windows.yml"
+  workflow_dispatch:
+
+jobs:
+  package:
+    runs-on: windows-2025
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Verify and prepare application files
+        shell: pwsh
+        run: |
+          mvn --batch-mode --no-transfer-progress verify org.apache.maven.plugins:maven-dependency-plugin:3.9.0:copy-dependencies "-DincludeScope=runtime" "-DoutputDirectory=target/package-input"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          [xml]$pom = Get-Content pom.xml -Raw
+          $projectVersion = $pom.project.version
+          $appVersion = $projectVersion -replace '-SNAPSHOT$', ''
+          if ($appVersion -notmatch '^\d+(\.\d+){0,3}$') {
+            throw "La versión '$projectVersion' no es válida para jpackage."
+          }
+
+          $appJar = "target/$($pom.project.artifactId)-$projectVersion.jar"
+          Copy-Item $appJar "target/package-input/DirectorioEmpresarial.jar"
+          "APP_VERSION=$appVersion" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Build Windows installer with bundled Java runtime
+        shell: pwsh
+        run: |
+          jpackage `
+            --type exe `
+            --name "Directorio Empresarial" `
+            --app-version "$env:APP_VERSION" `
+            --input "target/package-input" `
+            --main-jar "DirectorioEmpresarial.jar" `
+            --main-class "main.LibroDeContactos" `
+            --dest "target/installer" `
+            --win-shortcut `
+            --win-menu `
+            --win-menu-group "Directorio Empresarial" `
+            --win-dir-chooser `
+            --win-per-user-install `
+            --description "Directorio local de empresas y contactos" `
+            --vendor "Yadir Garcia Cordoba"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: DirectorioEmpresarial-Windows
+          path: target/installer/*.exe
+          if-no-files-found: error
+          retention-days: 14
