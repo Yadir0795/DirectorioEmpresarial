@@ -1,4 +1,5 @@
 /dist/
+/build/
 /target/
 *.db
 *.sqlite
