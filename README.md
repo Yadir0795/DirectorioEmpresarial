@@ -38,7 +38,13 @@ Se requiere un JDK 11 o posterior y Maven 3.9 o posterior.
 mvn verify
 ```
 
-Para abrir la aplicación desde un IDE, importa el proyecto como proyecto Maven y ejecuta `main.LibroDeContactos`. El paquete JAR generado por `mvn package` no es todavía un instalador autónomo; la distribución empaquetada se abordará en una etapa posterior.
+Para abrir la aplicación desde un IDE, importa el proyecto como proyecto Maven y ejecuta `main.LibroDeContactos`. El JAR generado por `mvn package` no es autónomo; para distribuir la aplicación se utiliza el instalador de Windows descrito a continuación.
+
+## Instalador de Windows
+
+El flujo **Windows installer** de GitHub Actions genera un instalador `.exe` para Windows x64. Incluye un runtime de Java, agrega accesos directos al escritorio y al menú Inicio, y permite elegir la carpeta de instalación. No requiere Java ni un servidor SQLite instalado en el equipo de destino.
+
+El flujo se ejecuta al actualizar código o `pom.xml` en `codex/modernizacion`. El instalador se publica como artefacto temporal de GitHub Actions por 14 días; no se crea una versión pública automáticamente. La creación del instalador se valida en CI, pero antes de considerar la distribución final se debe instalar y probar en un equipo Windows real.
 
 ## Ubicación de datos
 
