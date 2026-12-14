@@ -10,7 +10,7 @@ import java.util.List;
  */
 public class GestorEmpresas {
 
-    private static RepositorioEmpresas repositorio;
+    private static ServicioEmpresas servicio;
 
     // Inicializacion del archivo
     public static void inicializarGestor(String nombreArchivo) {
@@ -24,43 +24,43 @@ public class GestorEmpresas {
             repositorioSQLite.importarDatosLegados(repositorioLegado.obtenerTodas());
         }
 
-        repositorio = repositorioSQLite;
+        servicio = new ServicioEmpresas(repositorioSQLite);
     }
 
     // Agregar una nueva empresa
     public static boolean agregarEmpresa(Empresa empresa) {
-        return obtenerRepositorio().agregar(empresa);
+        return obtenerServicio().agregarEmpresa(empresa);
     }
 
     // Buscar una empresa por cédula
     public static boolean verificarEmpresaPorCedula(String cedula) {
-        return buscarEmpresaPorCedula(cedula) != null;
+        return obtenerServicio().verificarEmpresaPorCedula(cedula);
     }
 
     // Buscar una empresa por cédula
     public static Empresa buscarEmpresaPorCedula(String cedula) {
-        return obtenerRepositorio().buscarPorCedula(cedula);
+        return obtenerServicio().buscarEmpresaPorCedula(cedula);
     }
 
     // Modificar una empresa existente
     public static boolean modificarEmpresa(Empresa empresaModificada) {
-        return obtenerRepositorio().actualizar(empresaModificada);
+        return obtenerServicio().modificarEmpresa(empresaModificada);
     }
 
     // Eliminar una empresa por cédula
     public static boolean eliminarEmpresa(String cedula) {
-        return obtenerRepositorio().eliminarPorCedula(cedula);
+        return obtenerServicio().eliminarEmpresa(cedula);
     }
 
     // Obtener todas las empresas
     public static List<Empresa> obtenerEmpresas() {
-        return obtenerRepositorio().obtenerTodas();
+        return obtenerServicio().obtenerEmpresas();
     }
 
-    private static RepositorioEmpresas obtenerRepositorio() {
-        if (repositorio == null) {
+    private static ServicioEmpresas obtenerServicio() {
+        if (servicio == null) {
             throw new IllegalStateException("El gestor de empresas todavía no fue inicializado.");
         }
-        return repositorio;
+        return servicio;
     }
 }
