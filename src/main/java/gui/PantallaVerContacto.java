@@ -2,6 +2,7 @@ package gui;
 
 import java.awt.Color;
 import java.awt.Point;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import javax.swing.SwingUtilities;
@@ -17,6 +18,7 @@ public class PantallaVerContacto extends javax.swing.JFrame {
 
     int xMause, yMause;
     private final ServicioEmpresas servicioEmpresas;
+    private final List<Empresa> empresasEnCombo;
     
 
     /**
@@ -24,19 +26,15 @@ public class PantallaVerContacto extends javax.swing.JFrame {
      */
     public PantallaVerContacto(ServicioEmpresas servicioEmpresas) {
         this.servicioEmpresas = Objects.requireNonNull(servicioEmpresas, "servicioEmpresas");
+        this.empresasEnCombo = new ArrayList<>(servicioEmpresas.obtenerEmpresas());
         initComponents();
 
-        List<Empresa> listaEmpresa;
-        String nombre;
         SwingUtilities.invokeLater(() -> this.requestFocusInWindow()); //Eliminar foco a los field al abrir esta pantalla
 
         //funcion para rellenar comboBox
-        listaEmpresa = servicioEmpresas.obtenerEmpresas();
-
-        for (Empresa empresa : listaEmpresa) {
-
-            nombre = empresa.getNombre();
-            boxEmpresa.addItem(nombre);
+        boxEmpresa.removeAllItems();
+        for (Empresa empresa : empresasEnCombo) {
+            boxEmpresa.addItem(etiquetaEmpresa(empresa));
         }
         
         // Copiar al porta papeles
@@ -474,89 +472,79 @@ public class PantallaVerContacto extends javax.swing.JFrame {
     }//GEN-LAST:event_panelBtnRegresarMouseExited
 
     private void boxEmpresaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_boxEmpresaItemStateChanged
-        
-        List<Empresa> listaEmpresa;
-        String nombre;
-        String itemSeleccionado = (String) boxEmpresa.getSelectedItem(); //guarda el nombre de la empresa seleccionada en el Cbox
-        
-        //importante: Se debe añadir un boton copiar al lado de cada textField para no tener que hacerlo con el comando Ctrl C
-        
-        
-        listaEmpresa = servicioEmpresas.obtenerEmpresas();
-
-        for (Empresa empresa : listaEmpresa) {
-            nombre = empresa.getNombre().trim();
-            itemSeleccionado = itemSeleccionado.trim();
-
-            // Utiliza equals() para comparar el contenido de las cadenas
-            if (nombre.equals(itemSeleccionado)) {
-
-                fieldCedula.setText(empresa.getCedula());
-
-                //Manejo de datos no obligatorios
-                if (noRegistrado(empresa.getTelefono1(), "Digita el numero")) {
-
-                    fieldTel1.setText("No registrado");
-                    fieldTel1.setForeground(Color.gray);
-                } else {
-                    fieldTel1.setText(empresa.getTelefono1());
-                    fieldTel1.setForeground(Color.black);
-                }
-                if (noRegistrado(empresa.getTelefono2(), "Digita el numero")) {
-
-                    fieldTel2.setText("No registrado");
-                    fieldTel2.setForeground(Color.gray);
-                } else {
-                    fieldTel2.setText(empresa.getTelefono2());
-                    fieldTel2.setForeground(Color.black);
-                }
-                if (noRegistrado(empresa.getCorreo(),
-                        "Escribe el correo de la empresa",
-                        "Escribe el correo de la empresa (ejemplo@gmail.com)")) {
-
-                    fieldCorreo.setText("No registrado");
-                    fieldCorreo.setForeground(Color.gray);
-                } else {
-                    fieldCorreo.setText(empresa.getCorreo());
-                    fieldCorreo.setForeground(Color.black);
-                }
-                if (noRegistrado(empresa.getContraseñaCorreo(), "Contraseña correo")) {
-
-                    fieldContraseñaCorreo.setText("No registrado");
-                    fieldContraseñaCorreo.setForeground(Color.gray);
-                } else {
-                    fieldContraseñaCorreo.setText(empresa.getContraseñaCorreo());
-                    fieldContraseñaCorreo.setForeground(Color.black);
-                }
-                if (noRegistrado(empresa.getContraseñaATV(), "Contraseña ATV")) {
-
-                    fieldContraseñaATV.setText("No registrado");
-                    fieldContraseñaATV.setForeground(Color.gray);
-                } else {
-                    fieldContraseñaATV.setText(empresa.getContraseñaATV());
-                    fieldContraseñaATV.setForeground(Color.black);
-                }
-                if (noRegistrado(empresa.getContraseñaGTI(), "Contraseña GTI")) {
-
-                    fieldContraseñaGTI.setText("No registrado");
-                    fieldContraseñaGTI.setForeground(Color.gray);
-                } else {
-                    fieldContraseñaGTI.setText(empresa.getContraseñaGTI());
-                    fieldContraseñaGTI.setForeground(Color.black);
-                }
-                if (noRegistrado(empresa.getContraseñaPlanilla(), "Contraseña planilla")) {
-
-                    fieldContraseñaPlanilla.setText("No registrado");
-                    fieldContraseñaPlanilla.setForeground(Color.gray);
-
-                } else {
-                    fieldContraseñaPlanilla.setText(empresa.getContraseñaPlanilla());
-                    fieldContraseñaPlanilla.setForeground(Color.black);
-                }
-
-            }
+        if (evt.getStateChange() != java.awt.event.ItemEvent.SELECTED) {
+            return;
         }
+        int indiceSeleccionado = boxEmpresa.getSelectedIndex();
+        if (indiceSeleccionado < 0 || indiceSeleccionado >= empresasEnCombo.size()) {
+            return;
+        }
+        Empresa empresa = servicioEmpresas.buscarEmpresaPorCedula(
+                empresasEnCombo.get(indiceSeleccionado).getCedula());
+        if (empresa == null) {
+            return;
+        }
+        empresasEnCombo.set(indiceSeleccionado, empresa);
+
+        fieldCedula.setText(empresa.getCedula());
+
+        if (noRegistrado(empresa.getTelefono1(), "Digita el numero")) {
+            fieldTel1.setText("No registrado");
+            fieldTel1.setForeground(Color.gray);
+        } else {
+            fieldTel1.setText(empresa.getTelefono1());
+            fieldTel1.setForeground(Color.black);
+        }
+        if (noRegistrado(empresa.getTelefono2(), "Digita el numero")) {
+            fieldTel2.setText("No registrado");
+            fieldTel2.setForeground(Color.gray);
+        } else {
+            fieldTel2.setText(empresa.getTelefono2());
+            fieldTel2.setForeground(Color.black);
+        }
+        if (noRegistrado(empresa.getCorreo(),
+                "Escribe el correo de la empresa",
+                "Escribe el correo de la empresa (ejemplo@gmail.com)")) {
+            fieldCorreo.setText("No registrado");
+            fieldCorreo.setForeground(Color.gray);
+        } else {
+            fieldCorreo.setText(empresa.getCorreo());
+            fieldCorreo.setForeground(Color.black);
+        }
+        if (noRegistrado(empresa.getContraseñaCorreo(), "Contraseña correo")) {
+            fieldContraseñaCorreo.setText("No registrado");
+            fieldContraseñaCorreo.setForeground(Color.gray);
+        } else {
+            fieldContraseñaCorreo.setText(empresa.getContraseñaCorreo());
+            fieldContraseñaCorreo.setForeground(Color.black);
+        }
+        if (noRegistrado(empresa.getContraseñaATV(), "Contraseña ATV")) {
+            fieldContraseñaATV.setText("No registrado");
+            fieldContraseñaATV.setForeground(Color.gray);
+        } else {
+            fieldContraseñaATV.setText(empresa.getContraseñaATV());
+            fieldContraseñaATV.setForeground(Color.black);
+        }
+        if (noRegistrado(empresa.getContraseñaGTI(), "Contraseña GTI")) {
+            fieldContraseñaGTI.setText("No registrado");
+            fieldContraseñaGTI.setForeground(Color.gray);
+        } else {
+            fieldContraseñaGTI.setText(empresa.getContraseñaGTI());
+            fieldContraseñaGTI.setForeground(Color.black);
+        }
+        if (noRegistrado(empresa.getContraseñaPlanilla(), "Contraseña planilla")) {
+            fieldContraseñaPlanilla.setText("No registrado");
+            fieldContraseñaPlanilla.setForeground(Color.gray);
+        } else {
+            fieldContraseñaPlanilla.setText(empresa.getContraseñaPlanilla());
+            fieldContraseñaPlanilla.setForeground(Color.black);
+        }
+
     }//GEN-LAST:event_boxEmpresaItemStateChanged
+
+    private String etiquetaEmpresa(Empresa empresa) {
+        return empresa.getNombre() + " (" + empresa.getCedula() + ")";
+    }
 
     private boolean noRegistrado(String valor, String... placeholders) {
         if (valor == null || valor.trim().isEmpty()) {

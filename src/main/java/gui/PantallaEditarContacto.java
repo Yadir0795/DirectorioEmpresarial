@@ -3,8 +3,10 @@ package gui;
 import empresa.ValidacionesCamposEmpresa;
 import java.awt.Color;
 import java.awt.Point;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import empresa.Empresa;
@@ -21,25 +23,22 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
     private int xMause, yMause;
     private final PlaceHolderManager phManager = new PlaceHolderManager();
     private final ServicioEmpresas servicioEmpresas;
+    private final List<Empresa> empresasEnCombo;
 
     /**
      * Creates new form PantallaPrincipal
      */
     public PantallaEditarContacto(ServicioEmpresas servicioEmpresas) {
         this.servicioEmpresas = Objects.requireNonNull(servicioEmpresas, "servicioEmpresas");
+        this.empresasEnCombo = new ArrayList<>(servicioEmpresas.obtenerEmpresas());
         initComponents();
         SwingUtilities.invokeLater(() -> this.requestFocusInWindow()); //quitar foco de los field
 
         //Rellenar comboBox -> inicializa la lista para poder actualizar el Cbox con las empresas guardadas
-        List<Empresa> listaEmpresa;
-        String nombre;
         SwingUtilities.invokeLater(() -> this.requestFocusInWindow());
-        listaEmpresa = servicioEmpresas.obtenerEmpresas();
-
-        for (Empresa empresa : listaEmpresa) {
-            
-            nombre = empresa.getNombre();
-            boxEmpresa.addItem(nombre);
+        boxEmpresa.removeAllItems();
+        for (Empresa empresa : empresasEnCombo) {
+            boxEmpresa.addItem(etiquetaEmpresa(empresa));
         }
       
          // Registrar todos los campos
@@ -587,6 +586,7 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
                 ServicioEmpresas.ResultadoOperacion resultado = servicioEmpresas.modificarEmpresa(datosEmpresa);
                 switch (resultado) {
                     case COMPLETADA:
+                        actualizarOpcionSeleccionada(datosEmpresa);
                         JOptionPane.showMessageDialog(panelFuncion, "Datos actualizados correctamente");
                         break;
                     case DATOS_INVALIDOS:
@@ -658,51 +658,62 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
     }//GEN-LAST:event_fieldCedulaKeyTyped
 
     private void boxEmpresaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_boxEmpresaItemStateChanged
-        
-        List<Empresa> listaEmpresa;
-        String nombre;
-        String itemSeleccionado = (String) boxEmpresa.getSelectedItem(); //guarda el nombre de la empresa seleccionada en el Cbox
-
-        listaEmpresa = servicioEmpresas.obtenerEmpresas();
-
-        for (Empresa empresa : listaEmpresa) {
-            nombre = empresa.getNombre().trim();
-            itemSeleccionado = itemSeleccionado.trim();
-
-            // Se utiliza equals() para comparar el contenido de las cadenas
-            if (nombre.equals(itemSeleccionado)) {
-
-                fieldNombreEmpresa.setText(empresa.getNombre());
-                fieldNombreEmpresa.setForeground(Color.gray);
-
-                fieldCedula.setText(empresa.getCedula());
-                fieldCedula.setForeground(Color.black);
-
-                //Manejo de datos no obligatorios
-                fieldTel1.setText(empresa.getTelefono1());
-                fieldTel1.setForeground(Color.gray);
-
-                fieldTel2.setText(empresa.getTelefono2());
-                fieldTel2.setForeground(Color.gray);
-
-                fieldCorreo.setText(empresa.getCorreo());
-                fieldCorreo.setForeground(Color.gray);
-
-                fieldContraseñaCorreo.setText(empresa.getContraseñaCorreo());
-                fieldContraseñaCorreo.setForeground(Color.gray);
-
-                fieldContraseñaATV.setText(empresa.getContraseñaATV());
-                fieldContraseñaATV.setForeground(Color.gray);
-
-                fieldContraseñaGTI.setText(empresa.getContraseñaGTI());
-                fieldContraseñaGTI.setForeground(Color.gray);
-
-                fieldContraseñaPlanilla.setText(empresa.getContraseñaPlanilla());
-                fieldContraseñaPlanilla.setForeground(Color.gray);
-
-            }
+        if (evt.getStateChange() != java.awt.event.ItemEvent.SELECTED) {
+            return;
         }
+        int indiceSeleccionado = boxEmpresa.getSelectedIndex();
+        if (indiceSeleccionado < 0 || indiceSeleccionado >= empresasEnCombo.size()) {
+            return;
+        }
+        Empresa empresa = servicioEmpresas.buscarEmpresaPorCedula(
+                empresasEnCombo.get(indiceSeleccionado).getCedula());
+        if (empresa == null) {
+            return;
+        }
+        empresasEnCombo.set(indiceSeleccionado, empresa);
+
+        fieldNombreEmpresa.setText(empresa.getNombre());
+        fieldNombreEmpresa.setForeground(Color.gray);
+
+        fieldCedula.setText(empresa.getCedula());
+        fieldCedula.setForeground(Color.black);
+
+        fieldTel1.setText(empresa.getTelefono1());
+        fieldTel1.setForeground(Color.gray);
+
+        fieldTel2.setText(empresa.getTelefono2());
+        fieldTel2.setForeground(Color.gray);
+
+        fieldCorreo.setText(empresa.getCorreo());
+        fieldCorreo.setForeground(Color.gray);
+
+        fieldContraseñaCorreo.setText(empresa.getContraseñaCorreo());
+        fieldContraseñaCorreo.setForeground(Color.gray);
+
+        fieldContraseñaATV.setText(empresa.getContraseñaATV());
+        fieldContraseñaATV.setForeground(Color.gray);
+
+        fieldContraseñaGTI.setText(empresa.getContraseñaGTI());
+        fieldContraseñaGTI.setForeground(Color.gray);
+
+        fieldContraseñaPlanilla.setText(empresa.getContraseñaPlanilla());
+        fieldContraseñaPlanilla.setForeground(Color.gray);
     }//GEN-LAST:event_boxEmpresaItemStateChanged
+
+    private String etiquetaEmpresa(Empresa empresa) {
+        return empresa.getNombre() + " (" + empresa.getCedula() + ")";
+    }
+
+    private void actualizarOpcionSeleccionada(Empresa empresa) {
+        int indiceSeleccionado = boxEmpresa.getSelectedIndex();
+        if (indiceSeleccionado < 0 || indiceSeleccionado >= empresasEnCombo.size()) {
+            return;
+        }
+        empresasEnCombo.set(indiceSeleccionado, empresa);
+        DefaultComboBoxModel<String> modelo = (DefaultComboBoxModel<String>) boxEmpresa.getModel();
+        modelo.setElementAt(etiquetaEmpresa(empresa), indiceSeleccionado);
+        boxEmpresa.setSelectedIndex(indiceSeleccionado);
+    }
 
     private void panelBtnEliminarMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelBtnEliminarMouseEntered
         
