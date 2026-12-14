@@ -546,15 +546,17 @@ public class PantallaNuevoContacto extends javax.swing.JFrame {
             
             Empresa datosEmpresa = new Empresa (nombre, cedula, telefono1, telefono2, correo, contraseñaCorreo, contraseñaGTI, contraseñaATV, contraseñaPlanilla);
             
-            if(!GestorEmpresas.verificarEmpresaPorCedula(cedula)){
-                
-                GestorEmpresas.agregarEmpresa(datosEmpresa);
-                JOptionPane.showMessageDialog(panelFuncion, "Datos guardados correctamente");
-
-            }else {
-                
-                JOptionPane.showMessageDialog(panelFuncion, "La cedula digitada ya existe.");
-            }          
+            try {
+                if (GestorEmpresas.verificarEmpresaPorCedula(cedula)) {
+                    JOptionPane.showMessageDialog(panelFuncion, "La cedula digitada ya existe.");
+                } else if (GestorEmpresas.agregarEmpresa(datosEmpresa)) {
+                    JOptionPane.showMessageDialog(panelFuncion, "Datos guardados correctamente");
+                } else {
+                    JOptionPane.showMessageDialog(panelFuncion, "No se guardó la empresa. Verifique si la cédula ya existe.");
+                }
+            } catch (IllegalStateException error) {
+                JOptionPane.showMessageDialog(panelFuncion, "No se pudo guardar la empresa: " + error.getMessage(), "Error de almacenamiento", JOptionPane.ERROR_MESSAGE);
+            }
         }
     }//GEN-LAST:event_panelBtnGuardarMousePressed
 

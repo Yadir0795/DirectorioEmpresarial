@@ -580,9 +580,15 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
         //actualizar datos datos
         if (ValidacionesCamposEmpresa.validarDatos(nombre, cedula, correo)) {
             Empresa datosEmpresa = new Empresa(nombre, cedula, telefono1, telefono2, correo, contraseñaCorreo, contraseñaGTI, contraseñaATV, contraseñaPlanilla);
-
-            GestorEmpresas.modificarEmpresa(datosEmpresa);
-            JOptionPane.showMessageDialog(panelFuncion, "Datos actualizados correctamente");
+            try {
+                if (GestorEmpresas.modificarEmpresa(datosEmpresa)) {
+                    JOptionPane.showMessageDialog(panelFuncion, "Datos actualizados correctamente");
+                } else {
+                    JOptionPane.showMessageDialog(panelFuncion, "No se encontró la empresa. Los cambios no fueron guardados.");
+                }
+            } catch (IllegalStateException error) {
+                JOptionPane.showMessageDialog(panelFuncion, "No se pudieron guardar los cambios: " + error.getMessage(), "Error de almacenamiento", JOptionPane.ERROR_MESSAGE);
+            }
         }
     }//GEN-LAST:event_panelBtnGuardarMousePressed
 
@@ -716,7 +722,15 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
         //Eliminar empresa seleccionda
         Empresa datosEmpresa = new Empresa(nombre, cedula, telefono1, telefono2, correo, contraseñaCorreo, contraseñaGTI, contraseñaATV, contraseñaPlanilla);
 
-        GestorEmpresas.eliminarEmpresa(cedula); //Actualizar para generar un si/no antes de eliminar
+        try {
+            if (!GestorEmpresas.eliminarEmpresa(cedula)) {
+                JOptionPane.showMessageDialog(panelFuncion, "No se encontró la empresa. No se eliminó ningún registro.");
+                return;
+            }
+        } catch (IllegalStateException error) {
+            JOptionPane.showMessageDialog(panelFuncion, "No se pudo eliminar la empresa: " + error.getMessage(), "Error de almacenamiento", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
         JOptionPane.showMessageDialog(panelFuncion, "Empresa eliminada");
 
         Point ubicacion = getLocation();
