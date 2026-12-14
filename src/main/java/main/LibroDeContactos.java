@@ -1,7 +1,8 @@
 package main;
 
 import gui.PantallaPrincipal;
-import empresa.GestorEmpresas;
+import empresa.InicializadorAplicacion;
+import empresa.ServicioEmpresas;
 import javax.swing.SwingUtilities;
 
 /**
@@ -14,8 +15,9 @@ public class LibroDeContactos {
      * @param args the command line arguments
      */
     public static void main(String[] args) { //llamada inicial 
+        ServicioEmpresas servicioEmpresas;
         try {
-            GestorEmpresas.inicializarGestor("datosEmpresas.bin");
+            servicioEmpresas = InicializadorAplicacion.crearServicioEmpresas();
         } catch (RuntimeException error) {
             SwingUtilities.invokeLater(() -> javax.swing.JOptionPane.showMessageDialog(
                     null,
@@ -26,7 +28,7 @@ public class LibroDeContactos {
         }
 
         SwingUtilities.invokeLater(() -> {
-            PantallaPrincipal pantallaPrincipal = new PantallaPrincipal();
+            PantallaPrincipal pantallaPrincipal = new PantallaPrincipal(servicioEmpresas);
             pantallaPrincipal.setLocationRelativeTo(null);
             pantallaPrincipal.setVisible(true);
         });

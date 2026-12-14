@@ -7,7 +7,8 @@ import java.util.List;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import empresa.Empresa;
-import empresa.GestorEmpresas;
+import empresa.ServicioEmpresas;
+import java.util.Objects;
 import util.*;
 
 /**
@@ -19,11 +20,13 @@ public class PantallaNuevoContacto extends javax.swing.JFrame {
     //Variable propias
     private int xMause, yMause;
     private final PlaceHolderManager phManager = new PlaceHolderManager();
+    private final ServicioEmpresas servicioEmpresas;
     
     /**
      * Creates new form PantallaPrincipal
      */
-    public PantallaNuevoContacto() {
+    public PantallaNuevoContacto(ServicioEmpresas servicioEmpresas) {
+        this.servicioEmpresas = Objects.requireNonNull(servicioEmpresas, "servicioEmpresas");
         initComponents();
         List<Empresa> listaEmpresa;
         SwingUtilities.invokeLater(() -> this.requestFocusInWindow());
@@ -484,7 +487,7 @@ public class PantallaNuevoContacto extends javax.swing.JFrame {
     private void panelBtnRegresarMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelBtnRegresarMousePressed
     
         Point ubicacion = getLocation(); //guardar posicion de pantalla principal en una variable
-        PantallaPrincipal pantaPersonales = new PantallaPrincipal();
+        PantallaPrincipal pantaPersonales = new PantallaPrincipal(servicioEmpresas);
         pantaPersonales.setVisible(true);
         pantaPersonales.setLocation(ubicacion); //ubicar la nueva pantalla en la pantalla principal
         this.dispose(); //cerrar pantalla principal
@@ -547,12 +550,10 @@ public class PantallaNuevoContacto extends javax.swing.JFrame {
             Empresa datosEmpresa = new Empresa (nombre, cedula, telefono1, telefono2, correo, contraseñaCorreo, contraseñaGTI, contraseñaATV, contraseñaPlanilla);
             
             try {
-                if (GestorEmpresas.verificarEmpresaPorCedula(cedula)) {
-                    JOptionPane.showMessageDialog(panelFuncion, "La cedula digitada ya existe.");
-                } else if (GestorEmpresas.agregarEmpresa(datosEmpresa)) {
+                if (servicioEmpresas.agregarEmpresa(datosEmpresa)) {
                     JOptionPane.showMessageDialog(panelFuncion, "Datos guardados correctamente");
                 } else {
-                    JOptionPane.showMessageDialog(panelFuncion, "No se guardó la empresa. Verifique si la cédula ya existe.");
+                    JOptionPane.showMessageDialog(panelFuncion, "La cédula digitada ya existe.");
                 }
             } catch (IllegalStateException error) {
                 JOptionPane.showMessageDialog(panelFuncion, "No se pudo guardar la empresa: " + error.getMessage(), "Error de almacenamiento", JOptionPane.ERROR_MESSAGE);

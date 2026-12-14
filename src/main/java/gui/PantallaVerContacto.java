@@ -3,9 +3,10 @@ package gui;
 import java.awt.Color;
 import java.awt.Point;
 import java.util.List;
+import java.util.Objects;
 import javax.swing.SwingUtilities;
 import empresa.Empresa;
-import empresa.GestorEmpresas;
+import empresa.ServicioEmpresas;
 import util.ClickParaCopiar;
 
 /**
@@ -15,12 +16,14 @@ import util.ClickParaCopiar;
 public class PantallaVerContacto extends javax.swing.JFrame {
 
     int xMause, yMause;
+    private final ServicioEmpresas servicioEmpresas;
     
 
     /**
      * Creates new form PantallaPrincipal
      */
-    public PantallaVerContacto() {
+    public PantallaVerContacto(ServicioEmpresas servicioEmpresas) {
+        this.servicioEmpresas = Objects.requireNonNull(servicioEmpresas, "servicioEmpresas");
         initComponents();
 
         List<Empresa> listaEmpresa;
@@ -28,7 +31,7 @@ public class PantallaVerContacto extends javax.swing.JFrame {
         SwingUtilities.invokeLater(() -> this.requestFocusInWindow()); //Eliminar foco a los field al abrir esta pantalla
 
         //funcion para rellenar comboBox
-        listaEmpresa = GestorEmpresas.obtenerEmpresas();
+        listaEmpresa = servicioEmpresas.obtenerEmpresas();
 
         for (Empresa empresa : listaEmpresa) {
 
@@ -454,7 +457,7 @@ public class PantallaVerContacto extends javax.swing.JFrame {
         
         Point ubicacion = getLocation();
 
-        PantallaPrincipal pantaPersonales = new PantallaPrincipal();
+        PantallaPrincipal pantaPersonales = new PantallaPrincipal(servicioEmpresas);
         pantaPersonales.setVisible(true);
         pantaPersonales.setLocation(ubicacion);
         this.dispose();
@@ -479,7 +482,7 @@ public class PantallaVerContacto extends javax.swing.JFrame {
         //importante: Se debe añadir un boton copiar al lado de cada textField para no tener que hacerlo con el comando Ctrl C
         
         
-        listaEmpresa = GestorEmpresas.obtenerEmpresas(); 
+        listaEmpresa = servicioEmpresas.obtenerEmpresas();
 
         for (Empresa empresa : listaEmpresa) {
             nombre = empresa.getNombre().trim();

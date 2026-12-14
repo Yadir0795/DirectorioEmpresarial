@@ -1,7 +1,9 @@
 package gui;
 
+import empresa.ServicioEmpresas;
 import java.awt.Color;
 import java.awt.Point;
+import java.util.Objects;
 
 /**
  *
@@ -9,12 +11,14 @@ import java.awt.Point;
  */
 public class PantallaPrincipal extends javax.swing.JFrame {
 
+    private final ServicioEmpresas servicioEmpresas;
     int xMause, yMause;
 
     /**
      * Creates new form PantallaPrincipal
      */
-    public PantallaPrincipal() {
+    public PantallaPrincipal(ServicioEmpresas servicioEmpresas) {
+        this.servicioEmpresas = Objects.requireNonNull(servicioEmpresas, "servicioEmpresas");
         initComponents();
 
     }
@@ -378,7 +382,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     private void panelNuevoContactoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelNuevoContactoMouseClicked
         
         Point ubicacion = getLocation(); //ubicacion de pantalla actual
-        PantallaNuevoContacto pantaPersonales = new PantallaNuevoContacto();
+        PantallaNuevoContacto pantaPersonales = new PantallaNuevoContacto(servicioEmpresas);
         pantaPersonales.setVisible(true);
         pantaPersonales.setLocation(ubicacion);
         this.dispose();
@@ -387,7 +391,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     private void panelEditarContactoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelEditarContactoMouseClicked
         
         Point ubicacion = getLocation();
-        PantallaEditarContacto pantaEditar = new PantallaEditarContacto();
+        PantallaEditarContacto pantaEditar = new PantallaEditarContacto(servicioEmpresas);
         pantaEditar.setVisible(true);
         pantaEditar.setLocation(ubicacion);
         this.dispose();
@@ -398,7 +402,7 @@ public class PantallaPrincipal extends javax.swing.JFrame {
     private void panelVerContactoMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelVerContactoMouseClicked
         
         Point ubicacion = getLocation();
-        PantallaVerContacto pantaPersonales = new PantallaVerContacto();
+        PantallaVerContacto pantaPersonales = new PantallaVerContacto(servicioEmpresas);
         pantaPersonales.setVisible(true);
         pantaPersonales.setLocation(ubicacion);
         this.dispose();

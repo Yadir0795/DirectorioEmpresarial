@@ -4,10 +4,11 @@ import empresa.ValidacionesCamposEmpresa;
 import java.awt.Color;
 import java.awt.Point;
 import java.util.List;
+import java.util.Objects;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 import empresa.Empresa;
-import empresa.GestorEmpresas;
+import empresa.ServicioEmpresas;
 import util.*;
 
 /**
@@ -19,11 +20,13 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
     //Variable propias
     private int xMause, yMause;
     private final PlaceHolderManager phManager = new PlaceHolderManager();
+    private final ServicioEmpresas servicioEmpresas;
 
     /**
      * Creates new form PantallaPrincipal
      */
-    public PantallaEditarContacto() {
+    public PantallaEditarContacto(ServicioEmpresas servicioEmpresas) {
+        this.servicioEmpresas = Objects.requireNonNull(servicioEmpresas, "servicioEmpresas");
         initComponents();
         SwingUtilities.invokeLater(() -> this.requestFocusInWindow()); //quitar foco de los field
 
@@ -31,7 +34,7 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
         List<Empresa> listaEmpresa;
         String nombre;
         SwingUtilities.invokeLater(() -> this.requestFocusInWindow());
-        listaEmpresa = GestorEmpresas.obtenerEmpresas();
+        listaEmpresa = servicioEmpresas.obtenerEmpresas();
 
         for (Empresa empresa : listaEmpresa) {
             
@@ -581,7 +584,7 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
         if (ValidacionesCamposEmpresa.validarDatos(nombre, cedula, correo)) {
             Empresa datosEmpresa = new Empresa(nombre, cedula, telefono1, telefono2, correo, contraseñaCorreo, contraseñaGTI, contraseñaATV, contraseñaPlanilla);
             try {
-                if (GestorEmpresas.modificarEmpresa(datosEmpresa)) {
+                if (servicioEmpresas.modificarEmpresa(datosEmpresa)) {
                     JOptionPane.showMessageDialog(panelFuncion, "Datos actualizados correctamente");
                 } else {
                     JOptionPane.showMessageDialog(panelFuncion, "No se encontró la empresa. Los cambios no fueron guardados.");
@@ -605,7 +608,7 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
     private void panelBtnRegresarMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelBtnRegresarMousePressed
 
         Point ubicacion = getLocation(); //guardar posicion de pantalla principal en una variable
-        PantallaPrincipal pantaPersonales = new PantallaPrincipal();
+        PantallaPrincipal pantaPersonales = new PantallaPrincipal(servicioEmpresas);
         pantaPersonales.setVisible(true);
         pantaPersonales.setLocation(ubicacion); //ubicar la nueva pantalla en la pantalla principal
         this.dispose(); //cerrar pantalla principal
@@ -654,7 +657,7 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
         String nombre;
         String itemSeleccionado = (String) boxEmpresa.getSelectedItem(); //guarda el nombre de la empresa seleccionada en el Cbox
 
-        listaEmpresa = GestorEmpresas.obtenerEmpresas();
+        listaEmpresa = servicioEmpresas.obtenerEmpresas();
 
         for (Empresa empresa : listaEmpresa) {
             nombre = empresa.getNombre().trim();
@@ -721,7 +724,7 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
         }
 
         try {
-            if (!GestorEmpresas.eliminarEmpresa(cedula)) {
+            if (!servicioEmpresas.eliminarEmpresa(cedula)) {
                 JOptionPane.showMessageDialog(panelFuncion, "No se encontró la empresa. No se eliminó ningún registro.");
                 return;
             }
@@ -732,7 +735,7 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
         JOptionPane.showMessageDialog(panelFuncion, "Empresa eliminada");
 
         Point ubicacion = getLocation();
-        PantallaEditarContacto pantaEditar = new PantallaEditarContacto(); //se llama nuevamente la pantalla actual para actualizar
+        PantallaEditarContacto pantaEditar = new PantallaEditarContacto(servicioEmpresas); //se llama nuevamente la pantalla actual para actualizar
         pantaEditar.setVisible(true);
         pantaEditar.setLocation(ubicacion);
         this.dispose();
