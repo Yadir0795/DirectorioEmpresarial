@@ -92,13 +92,13 @@ public class RepositorioSQLiteEmpresas implements RepositorioEmpresas {
         try (Connection conexion = conectar();
              PreparedStatement actualizacion = conexion.prepareStatement(sql)) {
             actualizacion.setString(1, empresa.getNombre());
-            actualizacion.setString(2, empresa.getTelefono1());
-            actualizacion.setString(3, empresa.getTelefono2());
-            actualizacion.setString(4, empresa.getCorreo());
-            actualizacion.setString(5, empresa.getContraseñaCorreo());
-            actualizacion.setString(6, empresa.getContraseñaGTI());
-            actualizacion.setString(7, empresa.getContraseñaATV());
-            actualizacion.setString(8, empresa.getContraseñaPlanilla());
+            actualizacion.setString(2, textoOpcional(empresa.getTelefono1()));
+            actualizacion.setString(3, textoOpcional(empresa.getTelefono2()));
+            actualizacion.setString(4, textoOpcional(empresa.getCorreo()));
+            actualizacion.setString(5, textoOpcional(empresa.getContraseñaCorreo()));
+            actualizacion.setString(6, textoOpcional(empresa.getContraseñaGTI()));
+            actualizacion.setString(7, textoOpcional(empresa.getContraseñaATV()));
+            actualizacion.setString(8, textoOpcional(empresa.getContraseñaPlanilla()));
             actualizacion.setString(9, empresa.getCedula());
             return actualizacion.executeUpdate() == 1;
         } catch (SQLException e) {
@@ -118,6 +118,56 @@ public class RepositorioSQLiteEmpresas implements RepositorioEmpresas {
         }
     }
 
+    /** Importa el formato anterior una sola vez, dentro de una transacción. */
+    public boolean importarDatosLegados(List<Empresa> empresasLegadas) {
+        Objects.requireNonNull(empresasLegadas, "empresasLegadas");
+        try (Connection conexion = conectar()) {
+            conexion.setAutoCommit(false);
+            try {
+                if (tieneMarcadorMigracion(conexion)) {
+                    conexion.commit();
+                    return false;
+                }
+
+                if (contarEmpresas(conexion) > 0) {
+                    guardarMarcadorMigracion(conexion, "omitida-base-con-datos");
+                    conexion.commit();
+                    return false;
+                }
+
+                String sql = "INSERT INTO empresa (cedula, nombre, telefono1, telefono2, correo, "
+                        + "contrasena_correo, contrasena_gti, contrasena_atv, contrasena_planilla) "
+                        + "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                try (PreparedStatement insercion = conexion.prepareStatement(sql)) {
+                    for (Empresa empresa : empresasLegadas) {
+                        asignarCampos(insercion, Objects.requireNonNull(empresa, "empresa legada"));
+                        insercion.executeUpdate();
+                    }
+                }
+
+                guardarMarcadorMigracion(conexion, "completada");
+                conexion.commit();
+                return true;
+            } catch (SQLException e) {
+                conexion.rollback();
+                throw errorPersistencia("importar los datos anteriores", e);
+            } catch (RuntimeException e) {
+                conexion.rollback();
+                throw e;
+            }
+        } catch (SQLException e) {
+            throw errorPersistencia("importar los datos anteriores", e);
+        }
+    }
+
+    public boolean importacionBinariaRealizada() {
+        try (Connection conexion = conectar()) {
+            return tieneMarcadorMigracion(conexion);
+        } catch (SQLException e) {
+            throw errorPersistencia("consultar el estado de importación", e);
+        }
+    }
+
     private void inicializarEsquema() {
         String sql = "CREATE TABLE IF NOT EXISTS empresa ("
                 + "cedula TEXT PRIMARY KEY NOT NULL, "
@@ -132,8 +182,32 @@ public class RepositorioSQLiteEmpresas implements RepositorioEmpresas {
                 + ")";
         try (Connection conexion = conectar(); Statement sentencia = conexion.createStatement()) {
             sentencia.execute(sql);
+            sentencia.execute("CREATE TABLE IF NOT EXISTS app_metadata ("
+                    + "clave TEXT PRIMARY KEY NOT NULL, valor TEXT NOT NULL)");
         } catch (SQLException e) {
             throw errorPersistencia("inicializar el esquema SQLite", e);
+        }
+    }
+
+    private boolean tieneMarcadorMigracion(Connection conexion) throws SQLException {
+        String sql = "SELECT 1 FROM app_metadata WHERE clave = 'importacion_binaria'";
+        try (Statement consulta = conexion.createStatement(); ResultSet resultado = consulta.executeQuery(sql)) {
+            return resultado.next();
+        }
+    }
+
+    private int contarEmpresas(Connection conexion) throws SQLException {
+        try (Statement consulta = conexion.createStatement();
+             ResultSet resultado = consulta.executeQuery("SELECT COUNT(*) FROM empresa")) {
+            return resultado.next() ? resultado.getInt(1) : 0;
+        }
+    }
+
+    private void guardarMarcadorMigracion(Connection conexion, String resultado) throws SQLException {
+        String sql = "INSERT INTO app_metadata (clave, valor) VALUES ('importacion_binaria', ?)";
+        try (PreparedStatement insercion = conexion.prepareStatement(sql)) {
+            insercion.setString(1, resultado);
+            insercion.executeUpdate();
         }
     }
 
@@ -144,13 +218,17 @@ public class RepositorioSQLiteEmpresas implements RepositorioEmpresas {
     private void asignarCampos(PreparedStatement sentencia, Empresa empresa) throws SQLException {
         sentencia.setString(1, empresa.getCedula());
         sentencia.setString(2, empresa.getNombre());
-        sentencia.setString(3, empresa.getTelefono1());
-        sentencia.setString(4, empresa.getTelefono2());
-        sentencia.setString(5, empresa.getCorreo());
-        sentencia.setString(6, empresa.getContraseñaCorreo());
-        sentencia.setString(7, empresa.getContraseñaGTI());
-        sentencia.setString(8, empresa.getContraseñaATV());
-        sentencia.setString(9, empresa.getContraseñaPlanilla());
+        sentencia.setString(3, textoOpcional(empresa.getTelefono1()));
+        sentencia.setString(4, textoOpcional(empresa.getTelefono2()));
+        sentencia.setString(5, textoOpcional(empresa.getCorreo()));
+        sentencia.setString(6, textoOpcional(empresa.getContraseñaCorreo()));
+        sentencia.setString(7, textoOpcional(empresa.getContraseñaGTI()));
+        sentencia.setString(8, textoOpcional(empresa.getContraseñaATV()));
+        sentencia.setString(9, textoOpcional(empresa.getContraseñaPlanilla()));
+    }
+
+    private String textoOpcional(String valor) {
+        return valor == null ? "" : valor;
     }
 
     private Empresa mapear(ResultSet resultado) throws SQLException {

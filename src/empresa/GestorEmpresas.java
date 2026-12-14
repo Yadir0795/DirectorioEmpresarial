@@ -1,5 +1,6 @@
 package empresa;
 
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 
@@ -13,8 +14,17 @@ public class GestorEmpresas {
 
     // Inicializacion del archivo
     public static void inicializarGestor(String nombreArchivo) {
-        Path archivo = Path.of(System.getProperty("user.dir"), nombreArchivo);
-        repositorio = new RepositorioBinarioEmpresas(archivo);
+        Path archivoLegado = Path.of(System.getProperty("user.dir"), nombreArchivo);
+        Path archivoBaseDatos = Path.of(
+                System.getProperty("user.home"), ".directorio-empresarial", "empresas.db");
+        RepositorioSQLiteEmpresas repositorioSQLite = new RepositorioSQLiteEmpresas(archivoBaseDatos);
+
+        if (Files.exists(archivoLegado) && !repositorioSQLite.importacionBinariaRealizada()) {
+            RepositorioEmpresas repositorioLegado = new RepositorioBinarioEmpresas(archivoLegado);
+            repositorioSQLite.importarDatosLegados(repositorioLegado.obtenerTodas());
+        }
+
+        repositorio = repositorioSQLite;
     }
 
     // Agregar una nueva empresa
