@@ -584,10 +584,16 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
         if (ValidacionesCamposEmpresa.validarDatos(nombre, cedula, correo)) {
             Empresa datosEmpresa = new Empresa(nombre, cedula, telefono1, telefono2, correo, contraseñaCorreo, contraseñaGTI, contraseñaATV, contraseñaPlanilla);
             try {
-                if (servicioEmpresas.modificarEmpresa(datosEmpresa)) {
-                    JOptionPane.showMessageDialog(panelFuncion, "Datos actualizados correctamente");
-                } else {
-                    JOptionPane.showMessageDialog(panelFuncion, "No se encontró la empresa. Los cambios no fueron guardados.");
+                ServicioEmpresas.ResultadoOperacion resultado = servicioEmpresas.modificarEmpresa(datosEmpresa);
+                switch (resultado) {
+                    case COMPLETADA:
+                        JOptionPane.showMessageDialog(panelFuncion, "Datos actualizados correctamente");
+                        break;
+                    case DATOS_INVALIDOS:
+                        JOptionPane.showMessageDialog(panelFuncion, "Revise el nombre, la cédula y el correo.");
+                        break;
+                    default:
+                        JOptionPane.showMessageDialog(panelFuncion, "No se encontró la empresa. Los cambios no fueron guardados.");
                 }
             } catch (IllegalStateException error) {
                 JOptionPane.showMessageDialog(panelFuncion, "No se pudieron guardar los cambios: " + error.getMessage(), "Error de almacenamiento", JOptionPane.ERROR_MESSAGE);
@@ -724,7 +730,12 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
         }
 
         try {
-            if (!servicioEmpresas.eliminarEmpresa(cedula)) {
+            ServicioEmpresas.ResultadoOperacion resultado = servicioEmpresas.eliminarEmpresa(cedula);
+            if (resultado == ServicioEmpresas.ResultadoOperacion.DATOS_INVALIDOS) {
+                JOptionPane.showMessageDialog(panelFuncion, "La cédula seleccionada no es válida.");
+                return;
+            }
+            if (resultado != ServicioEmpresas.ResultadoOperacion.COMPLETADA) {
                 JOptionPane.showMessageDialog(panelFuncion, "No se encontró la empresa. No se eliminó ningún registro.");
                 return;
             }

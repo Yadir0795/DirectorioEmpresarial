@@ -550,10 +550,19 @@ public class PantallaNuevoContacto extends javax.swing.JFrame {
             Empresa datosEmpresa = new Empresa (nombre, cedula, telefono1, telefono2, correo, contraseñaCorreo, contraseñaGTI, contraseñaATV, contraseñaPlanilla);
             
             try {
-                if (servicioEmpresas.agregarEmpresa(datosEmpresa)) {
-                    JOptionPane.showMessageDialog(panelFuncion, "Datos guardados correctamente");
-                } else {
-                    JOptionPane.showMessageDialog(panelFuncion, "La cédula digitada ya existe.");
+                ServicioEmpresas.ResultadoOperacion resultado = servicioEmpresas.agregarEmpresa(datosEmpresa);
+                switch (resultado) {
+                    case COMPLETADA:
+                        JOptionPane.showMessageDialog(panelFuncion, "Datos guardados correctamente");
+                        break;
+                    case DUPLICADA:
+                        JOptionPane.showMessageDialog(panelFuncion, "La cédula digitada ya existe.");
+                        break;
+                    case DATOS_INVALIDOS:
+                        JOptionPane.showMessageDialog(panelFuncion, "Revise el nombre, la cédula y el correo.");
+                        break;
+                    default:
+                        throw new IllegalStateException("Resultado inesperado al guardar la empresa: " + resultado);
                 }
             } catch (IllegalStateException error) {
                 JOptionPane.showMessageDialog(panelFuncion, "No se pudo guardar la empresa: " + error.getMessage(), "Error de almacenamiento", JOptionPane.ERROR_MESSAGE);
