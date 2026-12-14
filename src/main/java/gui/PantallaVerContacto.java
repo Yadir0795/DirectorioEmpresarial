@@ -28,8 +28,6 @@ public class PantallaVerContacto extends javax.swing.JFrame {
         SwingUtilities.invokeLater(() -> this.requestFocusInWindow()); //Eliminar foco a los field al abrir esta pantalla
 
         //funcion para rellenar comboBox
-        GestorEmpresas.inicializarGestor("datosEmpresas.bin");
-
         listaEmpresa = GestorEmpresas.obtenerEmpresas();
 
         for (Empresa empresa : listaEmpresa) {
@@ -481,7 +479,6 @@ public class PantallaVerContacto extends javax.swing.JFrame {
         //importante: Se debe añadir un boton copiar al lado de cada textField para no tener que hacerlo con el comando Ctrl C
         
         
-        GestorEmpresas.inicializarGestor("datosEmpresas.bin");
         listaEmpresa = GestorEmpresas.obtenerEmpresas(); 
 
         for (Empresa empresa : listaEmpresa) {

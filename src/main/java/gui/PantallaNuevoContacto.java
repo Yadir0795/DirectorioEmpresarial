@@ -546,8 +546,6 @@ public class PantallaNuevoContacto extends javax.swing.JFrame {
             
             Empresa datosEmpresa = new Empresa (nombre, cedula, telefono1, telefono2, correo, contraseñaCorreo, contraseñaGTI, contraseñaATV, contraseñaPlanilla);
             
-            GestorEmpresas.inicializarGestor("datosEmpresas.bin");
-            
             if(!GestorEmpresas.verificarEmpresaPorCedula(cedula)){
                 
                 GestorEmpresas.agregarEmpresa(datosEmpresa);

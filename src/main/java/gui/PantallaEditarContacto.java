@@ -31,7 +31,6 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
         List<Empresa> listaEmpresa;
         String nombre;
         SwingUtilities.invokeLater(() -> this.requestFocusInWindow());
-        GestorEmpresas.inicializarGestor("datosEmpresas.bin"); 
         listaEmpresa = GestorEmpresas.obtenerEmpresas();
 
         for (Empresa empresa : listaEmpresa) {
@@ -582,7 +581,6 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
         if (ValidacionesCamposEmpresa.validarDatos(nombre, cedula, correo)) {
             Empresa datosEmpresa = new Empresa(nombre, cedula, telefono1, telefono2, correo, contraseñaCorreo, contraseñaGTI, contraseñaATV, contraseñaPlanilla);
 
-            GestorEmpresas.inicializarGestor("datosEmpresas.bin");
             GestorEmpresas.modificarEmpresa(datosEmpresa);
             JOptionPane.showMessageDialog(panelFuncion, "Datos actualizados correctamente");
         }
@@ -650,7 +648,6 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
         String nombre;
         String itemSeleccionado = (String) boxEmpresa.getSelectedItem(); //guarda el nombre de la empresa seleccionada en el Cbox
 
-        GestorEmpresas.inicializarGestor("datosEmpresas.bin");
         listaEmpresa = GestorEmpresas.obtenerEmpresas();
 
         for (Empresa empresa : listaEmpresa) {
@@ -718,8 +715,6 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
         
         //Eliminar empresa seleccionda
         Empresa datosEmpresa = new Empresa(nombre, cedula, telefono1, telefono2, correo, contraseñaCorreo, contraseñaGTI, contraseñaATV, contraseñaPlanilla);
-
-        GestorEmpresas.inicializarGestor("datosEmpresas.bin");
 
         GestorEmpresas.eliminarEmpresa(cedula); //Actualizar para generar un si/no antes de eliminar
         JOptionPane.showMessageDialog(panelFuncion, "Empresa eliminada");
