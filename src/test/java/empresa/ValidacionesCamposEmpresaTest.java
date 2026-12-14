@@ -13,6 +13,18 @@ class ValidacionesCamposEmpresaTest {
     }
 
     @Test
+    void aceptaLetrasEspanolasConTildesYEnie() {
+        assertTrue(ValidacionesCamposEmpresa.validarNombre("Compañía Café S.A."));
+        assertTrue(ValidacionesCamposEmpresa.validarNombre("Año 2026"));
+    }
+
+    @Test
+    void sigueRechazandoSimbolosFueraDelFormatoPermitido() {
+        assertFalse(ValidacionesCamposEmpresa.validarNombre("ACME & Asociados"));
+        assertFalse(ValidacionesCamposEmpresa.validarNombre("Empresa-123"));
+    }
+
+    @Test
     void rechazaNombreVacio() {
         assertFalse(ValidacionesCamposEmpresa.validarNombre(""));
         assertFalse(ValidacionesCamposEmpresa.validarNombre("   "));

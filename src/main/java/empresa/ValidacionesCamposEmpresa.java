@@ -9,7 +9,7 @@ public class ValidacionesCamposEmpresa {
     // Validar el nombre de la empresa 
     public static boolean validarNombre(String nombreEmpresa) {
         String valor = normalizar(nombreEmpresa);
-        return !valor.isEmpty() && valor.matches("^[a-zA-Z0-9 .]*$");
+        return !valor.isEmpty() && valor.matches("^[\\p{L}\\p{M}0-9 .]*$");
     }
 
 // Validar la cédula de la empresa
