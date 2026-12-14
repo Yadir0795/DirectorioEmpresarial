@@ -105,7 +105,7 @@ public class Empresa implements Serializable {
 
     @Override
     public String toString() {
-        return "Empresa{" + "nombre=" + nombre + ", Cedula=" + Cedula + ", telefono1=" + telefono1 + ", telefono2=" + telefono2 + ", correo=" + correo + ", contrase\u00f1aCorreo=" + contraseñaCorreo + ", contrase\u00f1aGTI=" + contraseñaGTI + ", contrase\u00f1aATV=" + contraseñaATV + ", contrase\u00f1aPlanilla=" + contraseñaPlanilla + '}';
+        return "Empresa{" + "nombre=" + nombre + ", Cedula=" + Cedula + ", telefono1=" + telefono1 + ", telefono2=" + telefono2 + ", correo=" + correo + '}';
     }
 
 }
