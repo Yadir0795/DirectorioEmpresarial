@@ -1,6 +1,7 @@
 package main;
 
 import gui.PantallaPrincipal;
+import javax.swing.SwingUtilities;
 
 /**
  *
@@ -12,10 +13,11 @@ public class LibroDeContactos {
      * @param args the command line arguments
      */
     public static void main(String[] args) { //llamada inicial 
-
-        PantallaPrincipal panta = new PantallaPrincipal();
-        panta.setVisible(true);
-        panta.setLocationRelativeTo(null);
+        SwingUtilities.invokeLater(() -> {
+            PantallaPrincipal pantallaPrincipal = new PantallaPrincipal();
+            pantallaPrincipal.setLocationRelativeTo(null);
+            pantallaPrincipal.setVisible(true);
+        });
         
     }
 
