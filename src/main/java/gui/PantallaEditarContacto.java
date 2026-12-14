@@ -708,19 +708,17 @@ public class PantallaEditarContacto extends javax.swing.JFrame {
     }//GEN-LAST:event_panelBtnEliminarMouseExited
 
     private void panelBtnEliminarMousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelBtnEliminarMousePressed
-        //variables necesarias para objeto Empresa
-        String nombre = fieldNombreEmpresa.getText().trim();
         String cedula = fieldCedula.getText().trim();
-        String telefono1 = fieldTel1.getText().trim();
-        String telefono2 = fieldTel2.getText().trim();
-        String correo = fieldCorreo.getText().trim();
-        String contraseñaCorreo = fieldContraseñaCorreo.getText().trim();
-        String contraseñaGTI = fieldContraseñaGTI.getText().trim();
-        String contraseñaATV = fieldContraseñaATV.getText().trim();
-        String contraseñaPlanilla = fieldContraseñaPlanilla.getText().trim();
-        
-        //Eliminar empresa seleccionda
-        Empresa datosEmpresa = new Empresa(nombre, cedula, telefono1, telefono2, correo, contraseñaCorreo, contraseñaGTI, contraseñaATV, contraseñaPlanilla);
+        String nombre = fieldNombreEmpresa.getText().trim();
+        int confirmacion = JOptionPane.showConfirmDialog(
+                this,
+                "¿Desea eliminar la empresa " + nombre + " (" + cedula + ")?",
+                "Confirmar eliminación",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE);
+        if (confirmacion != JOptionPane.YES_OPTION) {
+            return;
+        }
 
         try {
             if (!GestorEmpresas.eliminarEmpresa(cedula)) {
