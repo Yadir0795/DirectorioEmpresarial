@@ -47,10 +47,10 @@ class ServicioEmpresasTest {
         assertEquals(DATOS_INVALIDOS, servicio.agregarEmpresa(null));
         assertTrue(servicio.obtenerEmpresas().isEmpty());
 
-        assertEquals(COMPLETADA, servicio.agregarEmpresa(empresa("789", "Empresa válida")));
+        assertEquals(COMPLETADA, servicio.agregarEmpresa(empresa("789", "Empresa valida")));
         assertEquals(DATOS_INVALIDOS, servicio.modificarEmpresa(empresa("789", "Nombre inválido!")));
         assertEquals(DATOS_INVALIDOS, servicio.eliminarEmpresa("78A"));
-        assertEquals("Empresa válida", servicio.buscarEmpresaPorCedula("789").getNombre());
+        assertEquals("Empresa valida", servicio.buscarEmpresaPorCedula("789").getNombre());
     }
 
     @Test
@@ -67,12 +67,12 @@ class ServicioEmpresasTest {
     void normalizaEspaciosAntesDeValidarYGuardar() {
         ServicioEmpresas servicio = crearServicio("empresas.db");
         Empresa conEspacios = new Empresa(
-                " Empresa válida ", " 123 ", " 111 ", "", " ", " clave ", "", "", "");
+                " Empresa valida ", " 123 ", " 111 ", "", " ", " clave ", "", "", "");
 
         assertEquals(COMPLETADA, servicio.agregarEmpresa(conEspacios));
 
         Empresa guardada = servicio.buscarEmpresaPorCedula(" 123 ");
-        assertEquals("Empresa válida", guardada.getNombre());
+        assertEquals("Empresa valida", guardada.getNombre());
         assertEquals("111", guardada.getTelefono1());
         assertEquals("clave", guardada.getContraseñaCorreo());
     }
