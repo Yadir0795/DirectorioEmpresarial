@@ -1,14 +1,11 @@
 package empresa;
 
-import javax.swing.JTextField;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class ValidacionesCamposEmpresaTest {
-
-    private final JTextField correoField = new JTextField();
 
     @Test
     void aceptaNombreConLetrasNumerosEspaciosYPunto() {
@@ -18,6 +15,8 @@ class ValidacionesCamposEmpresaTest {
     @Test
     void rechazaNombreVacio() {
         assertFalse(ValidacionesCamposEmpresa.validarNombre(""));
+        assertFalse(ValidacionesCamposEmpresa.validarNombre("   "));
+        assertFalse(ValidacionesCamposEmpresa.validarNombre(null));
     }
 
     @Test
@@ -28,21 +27,24 @@ class ValidacionesCamposEmpresaTest {
     @Test
     void rechazaCedulaVaciaONoNumerica() {
         assertFalse(ValidacionesCamposEmpresa.validarCedula(""));
+        assertFalse(ValidacionesCamposEmpresa.validarCedula("   "));
         assertFalse(ValidacionesCamposEmpresa.validarCedula("123A"));
     }
 
     @Test
     void permiteCorreoOpcionalOVerificaSuFormato() {
-        assertTrue(ValidacionesCamposEmpresa.validarCorreo(correoField, ""));
-        assertTrue(ValidacionesCamposEmpresa.validarCorreo(correoField, "contacto@example.com"));
-        assertFalse(ValidacionesCamposEmpresa.validarCorreo(correoField, "correo-invalido"));
+        assertTrue(ValidacionesCamposEmpresa.validarCorreo(""));
+        assertTrue(ValidacionesCamposEmpresa.validarCorreo("   "));
+        assertTrue(ValidacionesCamposEmpresa.validarCorreo(null));
+        assertTrue(ValidacionesCamposEmpresa.validarCorreo("contacto@example.com"));
+        assertFalse(ValidacionesCamposEmpresa.validarCorreo("correo-invalido"));
     }
 
     @Test
     void validaLosDatosPrincipalesEnConjunto() {
         assertTrue(ValidacionesCamposEmpresa.validarDatos(
-                "Empresa 123 S.A.", "123456789", correoField, "contacto@example.com"));
+                "Empresa 123 S.A.", "123456789", "contacto@example.com"));
         assertFalse(ValidacionesCamposEmpresa.validarDatos(
-                "Empresa 123 S.A.", "123456789", correoField, "correo-invalido"));
+                "Empresa 123 S.A.", "123456789", "correo-invalido"));
     }
 }

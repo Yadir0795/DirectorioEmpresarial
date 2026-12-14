@@ -494,7 +494,7 @@ public class PantallaVerContacto extends javax.swing.JFrame {
                 fieldCedula.setText(empresa.getCedula());
 
                 //Manejo de datos no obligatorios
-                if (empresa.getTelefono1().trim().contentEquals("Digita el numero")) {
+                if (noRegistrado(empresa.getTelefono1(), "Digita el numero")) {
 
                     fieldTel1.setText("No registrado");
                     fieldTel1.setForeground(Color.gray);
@@ -502,7 +502,7 @@ public class PantallaVerContacto extends javax.swing.JFrame {
                     fieldTel1.setText(empresa.getTelefono1());
                     fieldTel1.setForeground(Color.black);
                 }
-                if (empresa.getTelefono2().trim().contentEquals("Digita el numero")) {
+                if (noRegistrado(empresa.getTelefono2(), "Digita el numero")) {
 
                     fieldTel2.setText("No registrado");
                     fieldTel2.setForeground(Color.gray);
@@ -510,7 +510,9 @@ public class PantallaVerContacto extends javax.swing.JFrame {
                     fieldTel2.setText(empresa.getTelefono2());
                     fieldTel2.setForeground(Color.black);
                 }
-                if (empresa.getCorreo().trim().contentEquals("Escribe el correo de la empresa")) {
+                if (noRegistrado(empresa.getCorreo(),
+                        "Escribe el correo de la empresa",
+                        "Escribe el correo de la empresa (ejemplo@gmail.com)")) {
 
                     fieldCorreo.setText("No registrado");
                     fieldCorreo.setForeground(Color.gray);
@@ -518,7 +520,7 @@ public class PantallaVerContacto extends javax.swing.JFrame {
                     fieldCorreo.setText(empresa.getCorreo());
                     fieldCorreo.setForeground(Color.black);
                 }
-                if (empresa.getContraseñaCorreo().trim().contentEquals("Contraseña correo")) {
+                if (noRegistrado(empresa.getContraseñaCorreo(), "Contraseña correo")) {
 
                     fieldContraseñaCorreo.setText("No registrado");
                     fieldContraseñaCorreo.setForeground(Color.gray);
@@ -526,7 +528,7 @@ public class PantallaVerContacto extends javax.swing.JFrame {
                     fieldContraseñaCorreo.setText(empresa.getContraseñaCorreo());
                     fieldContraseñaCorreo.setForeground(Color.black);
                 }
-                if (empresa.getContraseñaATV().trim().contentEquals("Contraseña ATV")) {
+                if (noRegistrado(empresa.getContraseñaATV(), "Contraseña ATV")) {
 
                     fieldContraseñaATV.setText("No registrado");
                     fieldContraseñaATV.setForeground(Color.gray);
@@ -534,7 +536,7 @@ public class PantallaVerContacto extends javax.swing.JFrame {
                     fieldContraseñaATV.setText(empresa.getContraseñaATV());
                     fieldContraseñaATV.setForeground(Color.black);
                 }
-                if (empresa.getContraseñaGTI().trim().contentEquals("Contraseña GTI")) {
+                if (noRegistrado(empresa.getContraseñaGTI(), "Contraseña GTI")) {
 
                     fieldContraseñaGTI.setText("No registrado");
                     fieldContraseñaGTI.setForeground(Color.gray);
@@ -542,7 +544,7 @@ public class PantallaVerContacto extends javax.swing.JFrame {
                     fieldContraseñaGTI.setText(empresa.getContraseñaGTI());
                     fieldContraseñaGTI.setForeground(Color.black);
                 }
-                if (empresa.getContraseñaPlanilla().trim().contentEquals("Contraseña planilla")) {
+                if (noRegistrado(empresa.getContraseñaPlanilla(), "Contraseña planilla")) {
 
                     fieldContraseñaPlanilla.setText("No registrado");
                     fieldContraseñaPlanilla.setForeground(Color.gray);
@@ -555,6 +557,18 @@ public class PantallaVerContacto extends javax.swing.JFrame {
             }
         }
     }//GEN-LAST:event_boxEmpresaItemStateChanged
+
+    private boolean noRegistrado(String valor, String... placeholders) {
+        if (valor == null || valor.trim().isEmpty()) {
+            return true;
+        }
+        for (String placeholder : placeholders) {
+            if (valor.trim().equalsIgnoreCase(placeholder)) {
+                return true;
+            }
+        }
+        return false;
+    }
 
     /**
      * @param args the command line arguments

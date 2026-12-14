@@ -1,8 +1,5 @@
 package empresa;
 
-import java.awt.Color;
-import javax.swing.JTextField;
-
 /**
  *
  * @author Yadir
@@ -11,47 +8,31 @@ public class ValidacionesCamposEmpresa {
 
     // Validar el nombre de la empresa 
     public static boolean validarNombre(String nombreEmpresa) {
-        if (nombreEmpresa.matches("^[a-zA-Z0-9 .]*$") && !nombreEmpresa.isEmpty() && !nombreEmpresa.trim().equalsIgnoreCase("Escribe el nombre de la empresa nueva")) {
-            return true;
-        }
-        return false;
+        String valor = normalizar(nombreEmpresa);
+        return !valor.isEmpty() && valor.matches("^[a-zA-Z0-9 .]*$");
     }
 
 // Validar la cédula de la empresa
     public static boolean validarCedula(String cedulaEmpresa) {
-        if (cedulaEmpresa.matches("^[0-9]*$") && !cedulaEmpresa.isEmpty() && !cedulaEmpresa.trim().equalsIgnoreCase("Escribe la cedula")) {
-            return true;
-        }
-        return false;
+        String valor = normalizar(cedulaEmpresa);
+        return !valor.isEmpty() && valor.matches("^[0-9]*$");
     }
 
 // Validar el correo de la empresa
-    public static boolean validarCorreo(JTextField fieldCorreo, String correo) {
-        if (correo.isEmpty() || correo.trim().equalsIgnoreCase("Escribe el correo de la empresa (ejemplo@gmail.com)")) {
-            //fieldCorreo.setText("Escribe el correo de la empresa");
-            //fieldCorreo.setForeground(Color.gray); // No es campo obligatorio
-            return true;
-            
-        } else if (!correo.matches("^[\\w.%+-]+@[\\w.-]+\\.[a-zA-Z]{2,}$")) {
-            //fieldCorreo.setText("Correo inválido. Por favor, ingresa un correo válido.");
-            //fieldCorreo.setForeground(Color.red); // Correo inválido
-            return false;
-        }
-        return true; // Correo válido
+    public static boolean validarCorreo(String correo) {
+        String valor = normalizar(correo);
+        return valor.isEmpty() || valor.matches("^[\\w.%+-]+@[\\w.-]+\\.[a-zA-Z]{2,}$");
     }
 
     // Validar todos los datos 
-    public static boolean validarDatos(String nombreEmpresa, String cedulaEmpresa, JTextField fieldCorreo, String correo) {
-        if (!validarNombre(nombreEmpresa)) {
-            return false;
-        }
-        if (!validarCedula(cedulaEmpresa)) {
-            return false;
-        }
-        if (!validarCorreo(fieldCorreo, correo)) {
-            return false; // Retornar false si el correo es inválido
-        }
-        return true; // Todos los datos son válidos
+    public static boolean validarDatos(String nombreEmpresa, String cedulaEmpresa, String correo) {
+        return validarNombre(nombreEmpresa)
+                && validarCedula(cedulaEmpresa)
+                && validarCorreo(correo);
+    }
+
+    private static String normalizar(String valor) {
+        return valor == null ? "" : valor.trim();
     }
 
 }

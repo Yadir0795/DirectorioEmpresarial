@@ -29,6 +29,16 @@ public class PlaceHolderManager {
         });
     }
 
+    /** Devuelve el valor introducido o una cadena vacía si aún se muestra el placeholder. */
+    public String obtenerValor(JTextField field) {
+        String valor = field.getText().trim();
+        String placeholder = placeholders.get(field);
+        if (placeholder != null && valor.equalsIgnoreCase(placeholder)) {
+            return "";
+        }
+        return valor;
+    }
+
     // Limpia el placeholder del campo que tiene foco y establece los de los demás
     private void actualizarPlaceholders(JTextField focusedField) {
         for (Map.Entry<JTextField, String> entry : placeholders.entrySet()) {

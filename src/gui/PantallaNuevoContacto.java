@@ -18,6 +18,7 @@ public class PantallaNuevoContacto extends javax.swing.JFrame {
     
     //Variable propias
     private int xMause, yMause;
+    private final PlaceHolderManager phManager = new PlaceHolderManager();
     
     /**
      * Creates new form PantallaPrincipal
@@ -28,7 +29,6 @@ public class PantallaNuevoContacto extends javax.swing.JFrame {
         SwingUtilities.invokeLater(() -> this.requestFocusInWindow());
         
         // Registrar todos los campos
-        PlaceHolderManager phManager = new PlaceHolderManager();
         phManager.registrar(fieldNombreEmpresa, "Escribe el nombre de la empresa nueva");
         phManager.registrar(fieldCedula, "Escribe la cedula");
         phManager.registrar(fieldTel1, "Digita el numero");
@@ -505,37 +505,44 @@ public class PantallaNuevoContacto extends javax.swing.JFrame {
         SwingUtilities.invokeLater(() -> this.requestFocusInWindow());
         
         //variables necesarias para el objeto Empresa
-        String nombre = fieldNombreEmpresa.getText().trim();
-        String cedula = fieldCedula.getText().trim();
-        String telefono1 = fieldTel1.getText().trim();
-        String telefono2 = fieldTel2.getText().trim();
-        String correo = fieldCorreo.getText().trim();
-        String contraseñaCorreo = fieldContraseñaCorreo.getText().trim();
-        String contraseñaGTI = fieldContraseñaGTI.getText().trim();
-        String contraseñaATV = fieldContraseñaATV.getText().trim();
-        String contraseñaPlanilla = fieldContraseñaPlanilla.getText().trim();
+        String nombre = phManager.obtenerValor(fieldNombreEmpresa);
+        String cedula = phManager.obtenerValor(fieldCedula);
+        String telefono1 = phManager.obtenerValor(fieldTel1);
+        String telefono2 = phManager.obtenerValor(fieldTel2);
+        String correo = phManager.obtenerValor(fieldCorreo);
+        String contraseñaCorreo = phManager.obtenerValor(fieldContraseñaCorreo);
+        String contraseñaGTI = phManager.obtenerValor(fieldContraseñaGTI);
+        String contraseñaATV = phManager.obtenerValor(fieldContraseñaATV);
+        String contraseñaPlanilla = phManager.obtenerValor(fieldContraseñaPlanilla);
         
         //manejo de placeholder con btn guardar
-        if (!ValidacionesCamposEmpresa.validarNombre(nombre)) { //validacion por ser campo requerido
+        if (nombre.isEmpty()) {
             fieldNombreEmpresa.setText("Escribe el nombre de la empresa nueva");
-            fieldNombreEmpresa.setForeground(Color.red); //resaltado de campo requerido
+            fieldNombreEmpresa.setForeground(Color.red);
+        } else if (!ValidacionesCamposEmpresa.validarNombre(nombre)) {
+            fieldNombreEmpresa.setForeground(Color.red);
+        } else {
+            fieldNombreEmpresa.setForeground(Color.black);
         }
-        if (!ValidacionesCamposEmpresa.validarCedula(cedula)) { //validacion por ser campo requerido
+        if (cedula.isEmpty()) {
             fieldCedula.setText("Escribe la cedula");
             fieldCedula.setForeground(Color.red);
+        } else if (!ValidacionesCamposEmpresa.validarCedula(cedula)) {
+            fieldCedula.setForeground(Color.red);
+        } else {
+            fieldCedula.setForeground(Color.black);
         }
-        
-        //revisar en proxima version para sustituir por metodo ValidarCorreo de ValidacionesCamposEmpresa
-        if (correo.isEmpty() || correo.trim().equalsIgnoreCase("Escribe el correo de la empresa (ejemplo@gmail.com)")) { 
+        if (correo.isEmpty()) {
             fieldCorreo.setText("Escribe el correo de la empresa (ejemplo@gmail.com)");
-            fieldCorreo.setForeground(Color.gray);//no es campo obligatorio
-        } else if (!correo.matches("^[\\w.%+-]+@[\\w.-]+\\.[a-zA-Z]{2,}$")) {
-            fieldCorreo.setText("Escribe el correo de la empresa (ejemplo@gmail.com)");
-            fieldCorreo.setForeground(Color.red); 
+            fieldCorreo.setForeground(Color.gray);
+        } else if (!ValidacionesCamposEmpresa.validarCorreo(correo)) {
+            fieldCorreo.setForeground(Color.red);
+        } else {
+            fieldCorreo.setForeground(Color.black);
         }
         
         //Guardar datos
-        if(ValidacionesCamposEmpresa.validarDatos(nombre, cedula, fieldCorreo, correo)){
+        if (ValidacionesCamposEmpresa.validarDatos(nombre, cedula, correo)) {
             
             Empresa datosEmpresa = new Empresa (nombre, cedula, telefono1, telefono2, correo, contraseñaCorreo, contraseñaGTI, contraseñaATV, contraseñaPlanilla);
             
