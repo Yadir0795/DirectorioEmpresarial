@@ -51,6 +51,7 @@ jobs:
             --input "target/package-input" `
             --main-jar "DirectorioEmpresarial.jar" `
             --main-class "main.LibroDeContactos" `
+            --java-options "--enable-native-access=ALL-UNNAMED" `
             --dest "target/installer" `
             --win-shortcut `
             --win-menu `
