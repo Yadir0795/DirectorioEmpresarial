@@ -17,6 +17,7 @@ public final class InicializadorAplicacion {
     }
 
     static ServicioEmpresas crearServicioEmpresas(Path archivoLegado, Path archivoBaseDatos) {
+        new RespaldosSQLite(archivoBaseDatos).crearRespaldoDiarioSiCorresponde();
         RepositorioSQLiteEmpresas repositorioSQLite = new RepositorioSQLiteEmpresas(archivoBaseDatos);
 
         if (Files.exists(archivoLegado) && !repositorioSQLite.importacionBinariaRealizada()) {
